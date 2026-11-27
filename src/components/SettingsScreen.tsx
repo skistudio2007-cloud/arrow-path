@@ -24,15 +24,19 @@ import { GameSettings } from './SettingsModal';
 import { THEMES } from '../utils/levels';
 import { soundManager } from '../utils/audio';
 import { LANGUAGES, LanguageCode, t } from '../utils/translations';
+import { EMOJI_RATINGS } from './RateUsModal';
 import { motion } from 'motion/react';
 
 interface SettingsScreenProps {
   settings: GameSettings;
   currentLanguage: LanguageCode;
+  userRating?: number | null;
   onUpdateSettings: (newSettings: GameSettings) => void;
   onSelectLanguage: (lang: LanguageCode) => void;
   onResetProgress: () => void;
   onOpenHowToPlay: () => void;
+  onOpenRateUs: () => void;
+  onOpenWriteUs: () => void;
   onTestRewardedAd?: () => void;
   onTestInterstitialAd?: () => void;
   onBackToGame?: () => void;
@@ -41,10 +45,13 @@ interface SettingsScreenProps {
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   settings,
   currentLanguage,
+  userRating = null,
   onUpdateSettings,
   onSelectLanguage,
   onResetProgress,
   onOpenHowToPlay,
+  onOpenRateUs,
+  onOpenWriteUs,
   onTestRewardedAd,
   onTestInterstitialAd,
   onBackToGame,
@@ -503,28 +510,53 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* Card 5: Feedback & Help */}
         <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
-          <div
-            onClick={() => showToast(t(currentLanguage, 'ratingThanks'))}
-            className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+          <button
+            type="button"
+            id="btn-settings-rate-us"
+            onClick={onOpenRateUs}
+            className="w-full flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858] text-left"
           >
-            <Star className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'rateUs')}</span>
-          </div>
+            <div className="flex items-center gap-3">
+              <Star className="w-5 h-5 text-[#425070]" />
+              <span className="font-bold text-sm">{t(currentLanguage, 'rateUs')}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8a98b4]">
+              {userRating ? (
+                <span className="text-base leading-none">
+                  {EMOJI_RATINGS.find((r) => r.value === userRating)?.emoji}
+                </span>
+              ) : (
+                <span>😢 → 🤩</span>
+              )}
+              <ChevronRight className="w-4 h-4 text-[#8694b2]" />
+            </div>
+          </button>
 
-          <div
-            onClick={() => showToast(t(currentLanguage, 'supportContact'))}
-            className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+          <button
+            type="button"
+            id="btn-settings-write-us"
+            onClick={onOpenWriteUs}
+            className="w-full flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858] text-left"
           >
-            <Edit3 className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'writeUs')}</span>
-          </div>
+            <div className="flex items-center gap-3">
+              <Edit3 className="w-5 h-5 text-[#425070]" />
+              <span className="font-bold text-sm">{t(currentLanguage, 'writeUs')}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8a98b4]">
+              <span>support@arrowgo.app</span>
+              <ChevronRight className="w-4 h-4 text-[#8694b2]" />
+            </div>
+          </button>
 
           <div
             onClick={onOpenHowToPlay}
-            className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+            className="flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
           >
-            <HelpCircle className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'howToPlay')}</span>
+            <div className="flex items-center gap-3">
+              <HelpCircle className="w-5 h-5 text-[#425070]" />
+              <span className="font-bold text-sm">{t(currentLanguage, 'howToPlay')}</span>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[#8694b2]" />
           </div>
         </div>
 

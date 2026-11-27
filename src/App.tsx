@@ -20,6 +20,8 @@ import { HowToPlayModal } from './components/HowToPlayModal';
 import { DailyStreakModal } from './components/DailyStreakModal';
 import { SplashScreen } from './components/SplashScreen';
 import { LeaguesModal } from './components/LeaguesModal';
+import { RateUsModal } from './components/RateUsModal';
+import { WriteUsModal } from './components/WriteUsModal';
 import { GameSettings } from './components/SettingsModal';
 import { LevelData, MazeArrow } from './types';
 import { soundManager } from './utils/audio';
@@ -183,6 +185,20 @@ export default function App() {
   const [isHowToPlayOpen, setIsHowToPlayOpen] = useState<boolean>(false);
   const [isStreakOpen, setIsStreakOpen] = useState<boolean>(false);
   const [isLeaguesOpen, setIsLeaguesOpen] = useState<boolean>(false);
+  const [isRateUsOpen, setIsRateUsOpen] = useState<boolean>(false);
+  const [isWriteUsOpen, setIsWriteUsOpen] = useState<boolean>(false);
+  const [writeUsMoodRating, setWriteUsMoodRating] = useState<number | null>(null);
+  const [userRating, setUserRating] = useState<number | null>(() => {
+    try {
+      const saved = localStorage.getItem('arrowgo_user_rating');
+      if (saved) {
+        const parsed = parseInt(saved, 10);
+        if (parsed >= 1 && parsed <= 5) return parsed;
+      }
+    } catch {}
+    return null;
+  });
+  const rateUsTimeoutRef = useRef<number | null>(null);
 
   // Dynamic In-Game Combo Tracking
   const [comboCount, setComboCount] = useState<number>(0);
@@ -622,11 +638,30 @@ export default function App() {
       }
 
       // Transition directly to Home screen
+      const scheduleRateUsAfterLevel5 = () => {
+        if (completedLevelNum === 5) {
+          let alreadyPrompted = false;
+          try {
+            alreadyPrompted = localStorage.getItem('arrowgo_rate_us_prompted') === 'true';
+          } catch {}
+          if (!alreadyPrompted) {
+            if (rateUsTimeoutRef.current) {
+              clearTimeout(rateUsTimeoutRef.current);
+            }
+            rateUsTimeoutRef.current = window.setTimeout(() => {
+              rateUsTimeoutRef.current = null;
+              setIsRateUsOpen(true);
+            }, 420);
+          }
+        }
+      };
+
       if (shouldTriggerInterstitial(completedLevelNum) && !isRemoveAds) {
         showInterstitialAd(
           () => {
             setCurrentScreen('tabs');
             setActiveTab('home');
+            scheduleRateUsAfterLevel5();
           },
           () => {
             setActiveInterstitialLevel(completedLevelNum);
@@ -635,6 +670,7 @@ export default function App() {
       } else {
         setCurrentScreen('tabs');
         setActiveTab('home');
+        scheduleRateUsAfterLevel5();
       }
     }, 1800);
   };
@@ -894,6 +930,10 @@ export default function App() {
 
   const handlePlayLevel = useCallback((lvlId: number) => {
     soundManager.playTap();
+    if (rateUsTimeoutRef.current) {
+      clearTimeout(rateUsTimeoutRef.current);
+      rateUsTimeoutRef.current = null;
+    }
     setIsVictory(false);
     setShowWinningAnimation(false);
     setCurrentLevelId(lvlId);
@@ -961,10 +1001,20 @@ export default function App() {
                 key="tab-settings"
                 settings={settings}
                 currentLanguage={currentLanguage}
+                userRating={userRating}
                 onSelectLanguage={handleSelectLanguage}
                 onUpdateSettings={handleUpdateSettings}
                 onResetProgress={handleResetProgress}
                 onOpenHowToPlay={() => setIsHowToPlayOpen(true)}
+                onOpenRateUs={() => {
+                  soundManager.playTap();
+                  setIsRateUsOpen(true);
+                }}
+                onOpenWriteUs={() => {
+                  soundManager.playTap();
+                  setWriteUsMoodRating(userRating);
+                  setIsWriteUsOpen(true);
+                }}
                 onBackToGame={() => setCurrentScreen('game')}
                 onTestRewardedAd={() => handleWatchAdForHint()}
                 onTestInterstitialAd={() => {
@@ -1274,20 +1324,6 @@ export default function App() {
               setActiveTab('home');
             }}
           />
-
-          {/* Floating Reward Toast */}
-          <AnimatePresence>
-            {rewardToast && (
-              <motion.div
-                initial={{ opacity: 0, y: -24, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -24, scale: 0.9 }}
-                className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-neutral-900/95 text-white font-bold text-xs px-4 py-2 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-2 border border-neutral-700/80 pointer-events-none"
-              >
-                <span>{rewardToast}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </main>
       )}
 
@@ -1324,6 +1360,46 @@ export default function App() {
         completedCount={Object.keys(completedLevels).length}
         totalStars={playerStats.totalStars}
       />
+
+      <RateUsModal
+        isOpen={isRateUsOpen}
+        isDarkMode={settings.darkMode}
+        onClose={() => setIsRateUsOpen(false)}
+        onSubmitted={(rating) => {
+          setUserRating(rating);
+          setRewardToast(rating >= 4 ? '🤩 Thank you for rating Arrow Go!' : '💙 Thank you for your feedback!');
+          setTimeout(() => setRewardToast(null), 2800);
+        }}
+        onOpenWriteUs={(rating) => {
+          setWriteUsMoodRating(rating);
+          setIsWriteUsOpen(true);
+        }}
+      />
+
+      <WriteUsModal
+        isOpen={isWriteUsOpen}
+        isDarkMode={settings.darkMode}
+        initialMoodRating={writeUsMoodRating}
+        onClose={() => setIsWriteUsOpen(false)}
+        onSent={() => {
+          setRewardToast('✉️ Feedback ready to send!');
+          setTimeout(() => setRewardToast(null), 2800);
+        }}
+      />
+
+      {/* Global Floating Toast */}
+      <AnimatePresence>
+        {rewardToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -24, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -24, scale: 0.9 }}
+            className="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-neutral-900/95 text-white font-bold text-xs px-4 py-2 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-2 border border-neutral-700/80 pointer-events-none"
+          >
+            <span>{rewardToast}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

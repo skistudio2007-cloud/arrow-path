@@ -1622,11 +1622,79 @@ export function expandArrowsIntoFreeDots(level: LevelData): LevelData {
   };
 }
 
-// In-Memory Level Cache for instantaneous performance across 1000 levels
+// In-Memory Level Cache for instantaneous performance across 3000 levels
 const levelCache = new Map<number, LevelData>();
 
+// Seeded random lookup table for levels 151..TOTAL_LEVELS so levels 1..150 remain
+// completely untouched while levels 151+ pick existing puzzles in a non-sequential
+// random order with a guaranteed >= 16-level cooldown before any puzzle repeats.
+let cachedLevelSequence: number[] | null = null;
+
+function getRandomizedLevelKey(normalizedId: number, pregenCount: number): string {
+  if (normalizedId <= pregenCount && PREGENERATED_LEVELS_MAP[String(normalizedId)]) {
+    return String(normalizedId);
+  }
+
+  if (!cachedLevelSequence) {
+    const seq = new Array<number>(TOTAL_LEVELS + 1);
+    const guard = Math.min(15, Math.floor(pregenCount / 3));
+
+    // Levels 1..pregenCount stay in exact original order
+    let prevBlock: number[] = [];
+    for (let i = 1; i <= pregenCount && i <= TOTAL_LEVELS; i++) {
+      seq[i] = i;
+      prevBlock.push(i);
+    }
+
+    let cursor = pregenCount + 1;
+    let blockIndex = 1;
+    while (cursor <= TOTAL_LEVELS) {
+      const rand = createPRNG(0x5f3759df ^ (blockIndex * 2654435761));
+      const block = Array.from({ length: pregenCount }, (_, idx) => idx + 1);
+
+      // Fisher-Yates shuffle
+      for (let i = block.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = block[i];
+        block[i] = block[j];
+        block[j] = tmp;
+      }
+
+      // Enforce cooldown across block boundary: none of the last `guard` puzzles
+      // from previous block can appear in the first `guard` positions of this block
+      const recentTail = new Set(prevBlock.slice(Math.max(0, prevBlock.length - guard)));
+      for (let i = 0; i < guard; i++) {
+        if (recentTail.has(block[i])) {
+          const startSwap = guard;
+          const offset = Math.floor(rand() * (block.length - startSwap));
+          for (let step = 0; step < block.length - startSwap; step++) {
+            const candidateIdx = startSwap + ((offset + step) % (block.length - startSwap));
+            if (!recentTail.has(block[candidateIdx])) {
+              const tmp = block[i];
+              block[i] = block[candidateIdx];
+              block[candidateIdx] = tmp;
+              break;
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < block.length && cursor <= TOTAL_LEVELS; i++) {
+        seq[cursor++] = block[i];
+      }
+      prevBlock = block;
+      blockIndex++;
+    }
+
+    cachedLevelSequence = seq;
+  }
+
+  const mappedId = cachedLevelSequence[normalizedId] ?? (((normalizedId - 1) % pregenCount) + 1);
+  return String(mappedId);
+}
+
 /**
- * Retrieves or generates any level from 1 to 1000 (with levels 15, 30, 45... replaced by levels 2000, 2001, 2002...).
+ * Retrieves any level from 1 to 3000 (1..150 unchanged; 151..3000 randomly shuffled with cooldown).
  */
 export function getLevelById(levelId: number): LevelData {
   const normalizedId = Math.max(1, Math.min(TOTAL_LEVELS, levelId));
@@ -1636,9 +1704,7 @@ export function getLevelById(levelId: number): LevelData {
 
   // 100% Guaranteed 0ms instant pre-generated lookup for ALL levels (1 to 3000) with ZERO CPU load!
   const pregenCount = Object.keys(PREGENERATED_LEVELS_MAP).length || 150;
-  const lookupKey = PREGENERATED_LEVELS_MAP[String(normalizedId)]
-    ? String(normalizedId)
-    : String(((normalizedId - 1) % pregenCount) + 1);
+  const lookupKey = getRandomizedLevelKey(normalizedId, pregenCount);
 
   const pregen = PREGENERATED_LEVELS_MAP[lookupKey] || PREGENERATED_LEVELS_MAP['1'];
   const isHard = isHardBossLevel(normalizedId);
