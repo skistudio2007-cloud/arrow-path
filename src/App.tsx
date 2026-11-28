@@ -22,6 +22,7 @@ import { SplashScreen } from './components/SplashScreen';
 import { LeaguesModal } from './components/LeaguesModal';
 import { RateUsModal } from './components/RateUsModal';
 import { WriteUsModal } from './components/WriteUsModal';
+import { TapRippleOverlay } from './components/TapRippleOverlay';
 import { GameSettings } from './components/SettingsModal';
 import { LevelData, MazeArrow } from './types';
 import { soundManager } from './utils/audio';
@@ -957,6 +958,7 @@ export default function App() {
     <div className={`w-full h-full min-h-[100dvh] h-[100dvh] overflow-hidden ${
       settings.darkMode ? 'bg-[#090d16] text-white' : 'bg-[#edf1fa] text-neutral-900'
     } flex flex-col items-center justify-start antialiased font-sans`}>
+      <TapRippleOverlay isDarkMode={settings.darkMode} />
       {/* App Opening Animation (Splash Screen) */}
       <AnimatePresence>
         {showSplash && (
