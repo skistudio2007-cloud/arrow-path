@@ -1,0 +1,20 @@
+{
+  "name": "ArrowGo.Runtime",
+  "rootNamespace": "ArrowGo",
+  "references": [
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.Purchasing",
+    "Unity.Purchasing.Stores",
+    "Unity.Purchasing.SecurityCore"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

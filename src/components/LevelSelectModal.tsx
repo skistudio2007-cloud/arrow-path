@@ -3,20 +3,23 @@ import { X, Star, Play, Search, Trophy } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LevelData, LevelDifficulty } from '../types';
 import { TOTAL_LEVELS, getLevelById, getLevelConfig, isHardBossLevel } from '../utils/levels';
+import { LanguageCode, t, TranslationKey } from '../utils/translations';
 
 interface LevelSelectModalProps {
   isOpen: boolean;
   currentLevelId: number;
   completedLevels: Record<number, number>;
+  lang?: LanguageCode;
   onSelectLevel: (level: LevelData) => void;
   onClose: () => void;
 }
 
 interface TierInfo {
   name: LevelDifficulty;
+  nameKey: TranslationKey;
   rangeStart: number;
   rangeEnd: number;
-  arrowRange: string;
+  arrowCountLabel: string;
   color: string;
   bgLight: string;
 }
@@ -24,57 +27,64 @@ interface TierInfo {
 const TIERS: TierInfo[] = [
   {
     name: 'Easy',
+    nameKey: 'tierEasy',
     rangeStart: 1,
     rangeEnd: 10,
-    arrowRange: '10–20 Arrows',
+    arrowCountLabel: '10–20',
     color: 'text-emerald-700 border-emerald-300',
     bgLight: 'bg-emerald-50 text-emerald-800',
   },
   {
     name: 'Medium',
+    nameKey: 'tierMedium',
     rangeStart: 11,
     rangeEnd: 35,
-    arrowRange: '20–40 Arrows',
+    arrowCountLabel: '20–40',
     color: 'text-blue-700 border-blue-300',
     bgLight: 'bg-blue-50 text-blue-800',
   },
   {
     name: 'Hard',
+    nameKey: 'tierHard',
     rangeStart: 36,
     rangeEnd: 75,
-    arrowRange: '40–75 Arrows',
+    arrowCountLabel: '40–75',
     color: 'text-amber-700 border-amber-300',
     bgLight: 'bg-amber-50 text-amber-800',
   },
   {
     name: 'Expert',
+    nameKey: 'tierExpert',
     rangeStart: 76,
     rangeEnd: 150,
-    arrowRange: '75–110 Arrows',
+    arrowCountLabel: '75–110',
     color: 'text-rose-700 border-rose-300',
     bgLight: 'bg-rose-50 text-rose-800',
   },
   {
     name: 'Master',
+    nameKey: 'tierMaster',
     rangeStart: 151,
     rangeEnd: 1000,
-    arrowRange: '110–130 Arrows',
+    arrowCountLabel: '110–130',
     color: 'text-purple-700 border-purple-300',
     bgLight: 'bg-purple-50 text-purple-800',
   },
   {
     name: 'Grandmaster',
+    nameKey: 'tierGrandmaster',
     rangeStart: 1001,
     rangeEnd: 2000,
-    arrowRange: '130–145 Arrows',
+    arrowCountLabel: '130–145',
     color: 'text-indigo-700 border-indigo-300',
     bgLight: 'bg-indigo-50 text-indigo-800',
   },
   {
     name: 'Legend',
+    nameKey: 'tierLegend',
     rangeStart: 2001,
     rangeEnd: 3000,
-    arrowRange: '145–160+ Arrows',
+    arrowCountLabel: '145–160+',
     color: 'text-orange-700 border-orange-300',
     bgLight: 'bg-orange-50 text-orange-800',
   },
@@ -84,6 +94,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
   isOpen,
   currentLevelId,
   completedLevels,
+  lang = 'en',
   onSelectLevel,
   onClose,
 }) => {
@@ -166,11 +177,11 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-amber-500" />
                 <h2 className="text-lg sm:text-xl font-bold tracking-tight text-black">
-                  3,000 Levels
+                  3,000 {t(lang, 'levels')}
                 </h2>
               </div>
               <p className="text-xs text-neutral-500 mt-0.5">
-                {completedCount} of {TOTAL_LEVELS} Completed ({progressPercent}%)
+                {completedCount} {t(lang, 'ofWord')} {TOTAL_LEVELS} {t(lang, 'completedOfLevels')} ({progressPercent}%) • {t(lang, 'puzzlesAcross3000')}
               </p>
             </div>
             <button
@@ -200,7 +211,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
                 type="number"
                 min="1"
                 max={TOTAL_LEVELS}
-                placeholder="Jump to Level (1 - 3000)..."
+                placeholder={t(lang, 'jumpToLevelPlaceholder')}
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
@@ -212,7 +223,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
               disabled={!jumpInput}
               className="px-3 py-1.5 bg-black text-white text-xs font-semibold rounded-xl hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
-              Go
+              {t(lang, 'goBtn')}
             </button>
           </form>
 
@@ -235,13 +246,13 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
                       : 'bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100'
                   }`}
                 >
-                  <span>{tier.name}</span>
+                  <span>{t(lang, tier.nameKey)}</span>
                   <span
                     className={`text-[9px] font-normal ${
                       isActive ? 'text-neutral-300' : 'text-neutral-400'
                     }`}
                   >
-                    {tier.arrowRange}
+                    {tier.arrowCountLabel} {t(lang, 'arrowsWord')}
                   </span>
                 </button>
               );
@@ -252,7 +263,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
           {totalSubPages > 1 && (
             <div className="flex items-center justify-between text-xs text-neutral-500 py-1.5 px-1 border-b border-neutral-100 mb-1.5">
               <span>
-                Showing {currentTier.rangeStart + subPage * pageSize} –{' '}
+                {t(lang, 'showingLabel')} {currentTier.rangeStart + subPage * pageSize} –{' '}
                 {Math.min(currentTier.rangeEnd, currentTier.rangeStart + (subPage + 1) * pageSize - 1)}
               </span>
               <div className="flex items-center gap-1">
@@ -262,7 +273,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
                   onClick={() => setSubPage((p) => Math.max(0, p - 1))}
                   className="px-2 py-0.5 rounded bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 cursor-pointer font-bold text-[11px]"
                 >
-                  Prev
+                  {t(lang, 'prevBtn')}
                 </button>
                 <span className="text-[11px] font-medium text-neutral-600 px-1">
                   {subPage + 1}/{totalSubPages}
@@ -273,7 +284,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
                   onClick={() => setSubPage((p) => Math.min(totalSubPages - 1, p + 1))}
                   className="px-2 py-0.5 rounded bg-neutral-100 hover:bg-neutral-200 disabled:opacity-30 cursor-pointer font-bold text-[11px]"
                 >
-                  Next
+                  {t(lang, 'nextBtn')}
                 </button>
               </div>
             </div>
@@ -322,7 +333,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
                         : 'text-neutral-400'
                     }`}
                   >
-                    {isHard ? 'HARD' : `${config.targetArrows} arr`}
+                    {isHard ? t(lang, 'tierHard').toUpperCase() : `${config.targetArrows} ${t(lang, 'arrowsShort')}`}
                   </span>
 
                   <div className="flex items-center gap-0.5 mt-0.5">

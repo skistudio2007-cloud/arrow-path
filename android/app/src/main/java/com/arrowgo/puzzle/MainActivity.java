@@ -19,6 +19,9 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         MobileAds.initialize(this, initializationStatus -> {});
 
+        // Disable WebView debugging in release builds; enable only in debug builds
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+
         // Enable standard smooth native Chromium GPU rendering with crash resilience
         try {
             if (getBridge() != null && getBridge().getWebView() != null) {

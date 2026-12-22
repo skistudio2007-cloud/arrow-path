@@ -1,0 +1,2506 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "entries": [
+        {
+          "key": "home",
+          "value": "Home"
+        },
+        {
+          "key": "collection",
+          "value": "Collection"
+        },
+        {
+          "key": "settings",
+          "value": "Settings"
+        },
+        {
+          "key": "dayStreak",
+          "value": "Day Streak"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "ARROW"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "PATH PUZZLE"
+        },
+        {
+          "key": "level",
+          "value": "Level"
+        },
+        {
+          "key": "hardLevel",
+          "value": "HARD LEVEL"
+        },
+        {
+          "key": "continueBtn",
+          "value": "Continue"
+        },
+        {
+          "key": "moves",
+          "value": "Moves"
+        },
+        {
+          "key": "parTarget",
+          "value": "Par Target"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "arrows left"
+        },
+        {
+          "key": "undo",
+          "value": "Undo"
+        },
+        {
+          "key": "levels",
+          "value": "Levels"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "Loading Puzzle..."
+        },
+        {
+          "key": "hint",
+          "value": "Hint"
+        },
+        {
+          "key": "flawless",
+          "value": "Flawless"
+        },
+        {
+          "key": "greatJob",
+          "value": "Great Job"
+        },
+        {
+          "key": "cleared",
+          "value": "Cleared"
+        },
+        {
+          "key": "levelCleared",
+          "value": "Level Cleared!"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "Hard Level Conquered!"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "All arrows released flawlessly."
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "Masterful! You conquered this hard challenge!"
+        },
+        {
+          "key": "nextLevel",
+          "value": "Next Level"
+        },
+        {
+          "key": "replayLevel",
+          "value": "Replay Level"
+        },
+        {
+          "key": "returnHome",
+          "value": "Return to Main Menu"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 Congratulations! All 3,000 Levels Cleared!"
+        },
+        {
+          "key": "outOfLives",
+          "value": "Out of Lives!"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "Watch a quick ad to get +1 Life and keep your current puzzle progress!"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "Watch Ad (+1 Life)"
+        },
+        {
+          "key": "free",
+          "value": "Free"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "Continue with 3 Lives"
+        },
+        {
+          "key": "restartLevel",
+          "value": "Restart Level"
+        },
+        {
+          "key": "language",
+          "value": "Language"
+        },
+        {
+          "key": "vibrations",
+          "value": "Vibrations"
+        },
+        {
+          "key": "sounds",
+          "value": "Sounds"
+        },
+        {
+          "key": "darkMode",
+          "value": "Dark mode"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "Trajectory Guide"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "Show dotted path on hover"
+        },
+        {
+          "key": "boardTheme",
+          "value": "Board Theme"
+        },
+        {
+          "key": "autoRotate",
+          "value": "Auto Rotate"
+        },
+        {
+          "key": "accountConnection",
+          "value": "Account Connection"
+        },
+        {
+          "key": "removeAds",
+          "value": "Remove Ads"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "Restore Purchases"
+        },
+        {
+          "key": "rateUs",
+          "value": "Rate us"
+        },
+        {
+          "key": "writeUs",
+          "value": "Write us"
+        },
+        {
+          "key": "howToPlay",
+          "value": "How to Play"
+        },
+        {
+          "key": "privacy",
+          "value": "Privacy"
+        },
+        {
+          "key": "termsOfService",
+          "value": "Terms of Service"
+        },
+        {
+          "key": "resetProgress",
+          "value": "Reset Progress"
+        },
+        {
+          "key": "clearData",
+          "value": "Clear Data"
+        },
+        {
+          "key": "confirmReset",
+          "value": "Confirm Reset"
+        },
+        {
+          "key": "cancel",
+          "value": "Cancel"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "Vibrations enabled"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "Vibrations disabled"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "Sounds enabled"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "Sounds disabled"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "Dark mode enabled"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "Light mode enabled"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "Trajectory guide enabled"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "Trajectory guide disabled"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "Board theme"
+        },
+        {
+          "key": "guestConnected",
+          "value": "Guest account connected"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "Account disconnected"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "Ads removed (100% Ad-Free!)"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "Ads enabled"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "All purchases are up to date"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "Thank you for your in-game feedback!"
+        },
+        {
+          "key": "supportContact",
+          "value": "Support email: support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "Progress is saved offline on this device. Optional Google AdMob ads, UMP consent, and Google Play Billing connect only when needed. Fonts and puzzles run offline."
+        },
+        {
+          "key": "termsNotice",
+          "value": "Free to play: 150 curated onboarding puzzles plus deterministic procedural puzzles."
+        },
+        {
+          "key": "progressResetDone",
+          "value": "Progress has been reset"
+        },
+        {
+          "key": "localProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "localProgressDesc",
+          "value": "Your levels, stars, and streak are saved on this device."
+        },
+        {
+          "key": "privacyStoragePoint",
+          "value": "Game progress (levels, stars, streak, hints, and settings) is saved on this device."
+        },
+        {
+          "key": "privacyAdsPoint",
+          "value": "Google AdMob is used to display rewarded and interstitial ads."
+        },
+        {
+          "key": "privacyFontsPoint",
+          "value": "The app requests Google Fonts over the network to load display typography."
+        },
+        {
+          "key": "closeBtn",
+          "value": "Close"
+        },
+        {
+          "key": "continueToLevel",
+          "value": "Continue to Level"
+        },
+        {
+          "key": "jumpToLevelPlaceholder",
+          "value": "Jump to Level (1 - 3000)..."
+        },
+        {
+          "key": "goBtn",
+          "value": "Go"
+        },
+        {
+          "key": "completedOfLevels",
+          "value": "Completed"
+        },
+        {
+          "key": "ofWord",
+          "value": "of"
+        },
+        {
+          "key": "puzzlesAcross3000",
+          "value": "150 puzzles across 3,000 levels"
+        },
+        {
+          "key": "showingLabel",
+          "value": "Showing"
+        },
+        {
+          "key": "prevBtn",
+          "value": "Prev"
+        },
+        {
+          "key": "nextBtn",
+          "value": "Next"
+        },
+        {
+          "key": "arrowsShort",
+          "value": "arr"
+        },
+        {
+          "key": "arrowsWord",
+          "value": "Arrows"
+        },
+        {
+          "key": "tierEasy",
+          "value": "Easy"
+        },
+        {
+          "key": "tierMedium",
+          "value": "Medium"
+        },
+        {
+          "key": "tierHard",
+          "value": "Hard"
+        },
+        {
+          "key": "tierExpert",
+          "value": "Expert"
+        },
+        {
+          "key": "tierMaster",
+          "value": "Master"
+        },
+        {
+          "key": "tierGrandmaster",
+          "value": "Grandmaster"
+        },
+        {
+          "key": "tierLegend",
+          "value": "Legend"
+        },
+        {
+          "key": "extraLifeGranted",
+          "value": "❤️ +1 Extra Life Granted!"
+        },
+        {
+          "key": "freeHintAdded",
+          "value": "💡 +1 Free Hint Added!"
+        },
+        {
+          "key": "adUnavailableMsg",
+          "value": "Ad unavailable right now. Please try again later."
+        },
+        {
+          "key": "adClosedEarlyMsg",
+          "value": "Watch the full ad to earn your reward."
+        },
+        {
+          "key": "watchAdForHintLabel",
+          "value": "Watch Ad for +1 Hint"
+        },
+        {
+          "key": "extraLifeShort",
+          "value": "+1 Extra Life"
+        },
+        {
+          "key": "rateUsTitle",
+          "value": "Enjoying Arrow Go?"
+        },
+        {
+          "key": "rateUsPrompt",
+          "value": "Tap a live emoji below from sad to happy"
+        },
+        {
+          "key": "rateUsLocalNote",
+          "value": "In-game feedback • Saved on this device only"
+        },
+        {
+          "key": "saveFeedbackBtn",
+          "value": "Save Feedback"
+        },
+        {
+          "key": "maybeLaterBtn",
+          "value": "Maybe Later"
+        },
+        {
+          "key": "feedbackSavedTitle",
+          "value": "In-Game Feedback Saved"
+        },
+        {
+          "key": "thankYouTitle",
+          "value": "Thank You!"
+        },
+        {
+          "key": "rateHappyThanksDesc",
+          "value": "Your in-game feedback was saved on this device. Have fun solving puzzles!"
+        },
+        {
+          "key": "rateSadThanksDesc",
+          "value": "Saved on this device. Would you like to share details so we can fix it?"
+        },
+        {
+          "key": "writeFeedbackBtn",
+          "value": "Write Feedback"
+        },
+        {
+          "key": "continuePlayingBtn",
+          "value": "Continue Playing"
+        },
+        {
+          "key": "sadLabel",
+          "value": "Sad"
+        },
+        {
+          "key": "happyLabel",
+          "value": "Happy"
+        },
+        {
+          "key": "rateSadLabel",
+          "value": "Very Sad"
+        },
+        {
+          "key": "rateSadDesc",
+          "value": "Sorry! Tell us what went wrong."
+        },
+        {
+          "key": "ratePoorLabel",
+          "value": "Not Great"
+        },
+        {
+          "key": "ratePoorDesc",
+          "value": "We want to make it better for you."
+        },
+        {
+          "key": "rateOkayLabel",
+          "value": "It’s Okay"
+        },
+        {
+          "key": "rateOkayDesc",
+          "value": "Got ideas to make it more fun?"
+        },
+        {
+          "key": "rateHappyLabel",
+          "value": "Happy"
+        },
+        {
+          "key": "rateHappyDesc",
+          "value": "Awesome! Glad you are enjoying it!"
+        },
+        {
+          "key": "rateSuperLabel",
+          "value": "Super Happy"
+        },
+        {
+          "key": "rateSuperDesc",
+          "value": "Yay! Thank you for the love!"
+        },
+        {
+          "key": "records",
+          "value": "Records"
+        },
+        {
+          "key": "longestStreak",
+          "value": "Longest Streak"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "Highest Win Streak"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "Perfect Solves"
+        },
+        {
+          "key": "milestones",
+          "value": "Milestones"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "Level Milestones"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "Flawless Milestones"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "Levels Completed"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "Levels Mastered"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "Remove interstitial ads forever. Optional rewarded ads remain available."
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "Your levels, stars, hints, and streak are saved offline on this device. Uninstalling or clearing app data may remove local progress."
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "Rate your experience offline on this device (in-game feedback only)."
+        },
+        {
+          "key": "loading",
+          "value": "Preparing puzzle..."
+        }
+      ]
+    },
+    {
+      "code": "hi",
+      "entries": [
+        {
+          "key": "home",
+          "value": "होम"
+        },
+        {
+          "key": "collection",
+          "value": "कलेक्शन"
+        },
+        {
+          "key": "settings",
+          "value": "सेटिंग्स"
+        },
+        {
+          "key": "dayStreak",
+          "value": "दिन की स्ट्रीक"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "तीर"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "रास्ता पहेली"
+        },
+        {
+          "key": "level",
+          "value": "लेवल"
+        },
+        {
+          "key": "hardLevel",
+          "value": "कठिन लेवल"
+        },
+        {
+          "key": "continueBtn",
+          "value": "आगे बढ़ें"
+        },
+        {
+          "key": "moves",
+          "value": "चालें"
+        },
+        {
+          "key": "parTarget",
+          "value": "लक्ष्य चालें"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "तीर शेष"
+        },
+        {
+          "key": "undo",
+          "value": "वापस लें"
+        },
+        {
+          "key": "levels",
+          "value": "लेवल्स"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "पहेली लोड हो रही है..."
+        },
+        {
+          "key": "hint",
+          "value": "संकेत"
+        },
+        {
+          "key": "flawless",
+          "value": "उत्कृष्ट"
+        },
+        {
+          "key": "greatJob",
+          "value": "शानदार"
+        },
+        {
+          "key": "cleared",
+          "value": "पूरा हुआ"
+        },
+        {
+          "key": "levelCleared",
+          "value": "लेवल पूरा हुआ!"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "कठिन लेवल जीत लिया!"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "सभी तीर बिना रुकावट निकल गए।"
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "अद्भुत! आपने यह कठिन चुनौती पार कर ली!"
+        },
+        {
+          "key": "nextLevel",
+          "value": "अगला लेवल"
+        },
+        {
+          "key": "replayLevel",
+          "value": "दोबारा खेलें"
+        },
+        {
+          "key": "returnHome",
+          "value": "मुख्य मेन्यू पर जाएं"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 बधाई हो! सभी 3,000 लेवल्स पूरे हो गए!"
+        },
+        {
+          "key": "outOfLives",
+          "value": "लाइफ खत्म!"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "+1 लाइफ पाने और खेल जारी रखने के लिए विज्ञापन देखें!"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "विज्ञापन देखें (+1 लाइफ)"
+        },
+        {
+          "key": "free",
+          "value": "मुफ्त"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "3 लाइफ के साथ जारी रखें"
+        },
+        {
+          "key": "restartLevel",
+          "value": "लेवल दोबारा शुरू करें"
+        },
+        {
+          "key": "language",
+          "value": "भाषा (Language)"
+        },
+        {
+          "key": "vibrations",
+          "value": "वाइब्रेशन"
+        },
+        {
+          "key": "sounds",
+          "value": "ध्वनि"
+        },
+        {
+          "key": "darkMode",
+          "value": "डार्क मोड"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "दिशा संकेत"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "तीर का संभावित रास्ता दिखाएं"
+        },
+        {
+          "key": "boardTheme",
+          "value": "बोर्ड थीम"
+        },
+        {
+          "key": "autoRotate",
+          "value": "ऑटो रोटेट"
+        },
+        {
+          "key": "accountConnection",
+          "value": "खाता कनेक्शन"
+        },
+        {
+          "key": "removeAds",
+          "value": "विज्ञापन हटाएं"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "खरीदारी रीस्टोर करें"
+        },
+        {
+          "key": "rateUs",
+          "value": "रेटिंग दें"
+        },
+        {
+          "key": "writeUs",
+          "value": "सुझाव भेजें"
+        },
+        {
+          "key": "howToPlay",
+          "value": "कैसे खेलें"
+        },
+        {
+          "key": "privacy",
+          "value": "गोपनीयता नीति"
+        },
+        {
+          "key": "termsOfService",
+          "value": "नियम व शर्तें"
+        },
+        {
+          "key": "resetProgress",
+          "value": "प्रगति रीसेट करें"
+        },
+        {
+          "key": "clearData",
+          "value": "डेटा हटाएं"
+        },
+        {
+          "key": "confirmReset",
+          "value": "रीसेट की पुष्टि करें"
+        },
+        {
+          "key": "cancel",
+          "value": "रद्द करें"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "वाइब्रेशन चालू किया गया"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "वाइब्रेशन बंद किया गया"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "ध्वनि चालू की गई"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "ध्वनि बंद की गई"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "डार्क मोड चालू"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "लाइट मोड चालू"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "दिशा संकेत चालू"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "दिशा संकेत बंद"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "बोर्ड थीम"
+        },
+        {
+          "key": "guestConnected",
+          "value": "अतिथि खाता जुड़ा हुआ है"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "खाता डिस्कनेक्ट हो गया"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "विज्ञापन हटा दिए गए (100% विज्ञापन मुक्त!)"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "विज्ञापन सक्षम किए गए"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "सभी खरीदारी अपडेट हैं"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "आपके इन-गेम फ़ीडबैक के लिए धन्यवाद!"
+        },
+        {
+          "key": "supportContact",
+          "value": "सहायता ईमेल: support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "प्रगति इसी डिवाइस पर ऑफ़लाइन सेव होती है। वैकल्पिक Google AdMob विज्ञापन, UMP सहमति और Google Play Billing उपलब्ध होने पर नेटवर्क का उपयोग करते हैं।"
+        },
+        {
+          "key": "termsNotice",
+          "value": "खेलने के लिए मुफ्त: 150 क्यूरेटेड पहेलियाँ और आगे अनगिनत प्रोसीजरल पहेलियाँ।"
+        },
+        {
+          "key": "progressResetDone",
+          "value": "प्रगति रीसेट कर दी गई है"
+        },
+        {
+          "key": "localProgressTitle",
+          "value": "डिवाइस पर प्रगति"
+        },
+        {
+          "key": "localProgressDesc",
+          "value": "आपके लेवल्स, स्टार्स और स्ट्रीक इसी डिवाइस पर सेव होते हैं।"
+        },
+        {
+          "key": "privacyStoragePoint",
+          "value": "गेम की प्रगति (लेवल्स, स्टार्स, स्ट्रीक, संकेत और सेटिंग्स) इसी डिवाइस पर सेव होती है।"
+        },
+        {
+          "key": "privacyAdsPoint",
+          "value": "रिवॉर्डेड और इंटरस्टीशियल विज्ञापन दिखाने के लिए Google AdMob का उपयोग होता है।"
+        },
+        {
+          "key": "privacyFontsPoint",
+          "value": "फ़ॉन्ट लोड करने के लिए Google Fonts को नेटवर्क अनुरोध भेजा जाता है।"
+        },
+        {
+          "key": "closeBtn",
+          "value": "बंद करें"
+        },
+        {
+          "key": "continueToLevel",
+          "value": "लेवल पर आगे बढ़ें"
+        },
+        {
+          "key": "jumpToLevelPlaceholder",
+          "value": "लेवल पर जाएं (1 - 3000)..."
+        },
+        {
+          "key": "goBtn",
+          "value": "जाएं"
+        },
+        {
+          "key": "completedOfLevels",
+          "value": "पूरे हुए"
+        },
+        {
+          "key": "ofWord",
+          "value": "में से"
+        },
+        {
+          "key": "puzzlesAcross3000",
+          "value": "3,000 लेवल्स में 150 पहेलियाँ"
+        },
+        {
+          "key": "showingLabel",
+          "value": "दिख रहे हैं"
+        },
+        {
+          "key": "prevBtn",
+          "value": "पिछला"
+        },
+        {
+          "key": "nextBtn",
+          "value": "अगला"
+        },
+        {
+          "key": "arrowsShort",
+          "value": "तीर"
+        },
+        {
+          "key": "arrowsWord",
+          "value": "तीर"
+        },
+        {
+          "key": "tierEasy",
+          "value": "आसान"
+        },
+        {
+          "key": "tierMedium",
+          "value": "मध्यम"
+        },
+        {
+          "key": "tierHard",
+          "value": "कठिन"
+        },
+        {
+          "key": "tierExpert",
+          "value": "विशेषज्ञ"
+        },
+        {
+          "key": "tierMaster",
+          "value": "मास्टर"
+        },
+        {
+          "key": "tierGrandmaster",
+          "value": "ग्रैंडमास्टर"
+        },
+        {
+          "key": "tierLegend",
+          "value": "लीजेंड"
+        },
+        {
+          "key": "extraLifeGranted",
+          "value": "❤️ +1 अतिरिक्त लाइफ मिली!"
+        },
+        {
+          "key": "freeHintAdded",
+          "value": "💡 +1 मुफ्त संकेत मिला!"
+        },
+        {
+          "key": "adUnavailableMsg",
+          "value": "अभी विज्ञापन उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
+        },
+        {
+          "key": "adClosedEarlyMsg",
+          "value": "इनाम पाने के लिए पूरा विज्ञापन देखें।"
+        },
+        {
+          "key": "watchAdForHintLabel",
+          "value": "+1 संकेत के लिए विज्ञापन देखें"
+        },
+        {
+          "key": "extraLifeShort",
+          "value": "+1 अतिरिक्त लाइफ"
+        },
+        {
+          "key": "rateUsTitle",
+          "value": "क्या आपको Arrow Go पसंद आ रहा है?"
+        },
+        {
+          "key": "rateUsPrompt",
+          "value": "नीचे उदास से खुश तक लाइव इमोजी चुनें"
+        },
+        {
+          "key": "rateUsLocalNote",
+          "value": "इन-गेम फ़ीडबैक • केवल इसी डिवाइस पर सेव होता है"
+        },
+        {
+          "key": "saveFeedbackBtn",
+          "value": "फ़ीडबैक सेव करें"
+        },
+        {
+          "key": "maybeLaterBtn",
+          "value": "बाद में"
+        },
+        {
+          "key": "feedbackSavedTitle",
+          "value": "इन-गेम फ़ीडबैक सेव हो गया"
+        },
+        {
+          "key": "thankYouTitle",
+          "value": "धन्यवाद!"
+        },
+        {
+          "key": "rateHappyThanksDesc",
+          "value": "आपका इन-गेम फ़ीडबैक इसी डिवाइस पर सेव हो गया है। पहेलियाँ सुलझाने का आनंद लें!"
+        },
+        {
+          "key": "rateSadThanksDesc",
+          "value": "इसी डिवाइस पर सेव हो गया। सुधार के लिए क्या आप विवरण साझा करना चाहेंगे?"
+        },
+        {
+          "key": "writeFeedbackBtn",
+          "value": "सुझाव लिखें"
+        },
+        {
+          "key": "continuePlayingBtn",
+          "value": "खेल जारी रखें"
+        },
+        {
+          "key": "sadLabel",
+          "value": "उदास"
+        },
+        {
+          "key": "happyLabel",
+          "value": "खुश"
+        },
+        {
+          "key": "rateSadLabel",
+          "value": "बहुत उदास"
+        },
+        {
+          "key": "rateSadDesc",
+          "value": "माफ़ करें! बताएं क्या समस्या आई।"
+        },
+        {
+          "key": "ratePoorLabel",
+          "value": "ठीक नहीं"
+        },
+        {
+          "key": "ratePoorDesc",
+          "value": "हम इसे आपके लिए बेहतर बनाना चाहते हैं।"
+        },
+        {
+          "key": "rateOkayLabel",
+          "value": "ठीक-ठाक"
+        },
+        {
+          "key": "rateOkayDesc",
+          "value": "इसे और मज़ेदार बनाने के सुझाव हैं?"
+        },
+        {
+          "key": "rateHappyLabel",
+          "value": "खुश"
+        },
+        {
+          "key": "rateHappyDesc",
+          "value": "बढ़िया! खुशी है कि आपको पसंद आया!"
+        },
+        {
+          "key": "rateSuperLabel",
+          "value": "बहुत खुश"
+        },
+        {
+          "key": "rateSuperDesc",
+          "value": "वाह! आपके प्यार के लिए धन्यवाद!"
+        },
+        {
+          "key": "records",
+          "value": "रिकॉर्ड्स"
+        },
+        {
+          "key": "longestStreak",
+          "value": "सबसे लंबी स्ट्रीक"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "सर्वोच्च जीत स्ट्रीक"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "उत्कृष्ट विजय"
+        },
+        {
+          "key": "milestones",
+          "value": "उपलब्धियां"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "लेवल उपलब्धियां"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "उत्कृष्ट उपलब्धियां"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "पूर्ण किए गए लेवल्स"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "महारत हासिल लेवल्स"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "सामान्य इंटरस्टिशियल विज्ञापन हमेशा के लिए हटाएँ। वैकल्पिक रिवॉर्ड विज्ञापन उपलब्ध रहेंगे।"
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "डिवाइस प्रगति"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "आपके लेवल, स्टार्स, हिंट्स और स्ट्रीक इसी डिवाइस पर ऑफ़लाइन सेव होते हैं। ऐप अनइंस्टॉल करने से स्थानीय प्रगति हट सकती है।"
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "इस डिवाइस पर अपना इन-गेम अनुभव रेट करें (ऑफ़लाइन फीडबैक)।"
+        },
+        {
+          "key": "loading",
+          "value": "पहेली तैयार हो रही है..."
+        }
+      ]
+    },
+    {
+      "code": "es",
+      "entries": [
+        {
+          "key": "home",
+          "value": "Inicio"
+        },
+        {
+          "key": "collection",
+          "value": "Colección"
+        },
+        {
+          "key": "settings",
+          "value": "Ajustes"
+        },
+        {
+          "key": "dayStreak",
+          "value": "Racha de días"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "FLECHA"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "PUZLE DE CAMINO"
+        },
+        {
+          "key": "level",
+          "value": "Nivel"
+        },
+        {
+          "key": "hardLevel",
+          "value": "NIVEL DIFÍCIL"
+        },
+        {
+          "key": "continueBtn",
+          "value": "Continuar"
+        },
+        {
+          "key": "moves",
+          "value": "Movimientos"
+        },
+        {
+          "key": "parTarget",
+          "value": "Objetivo Par"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "flechas restantes"
+        },
+        {
+          "key": "undo",
+          "value": "Deshacer"
+        },
+        {
+          "key": "levels",
+          "value": "Niveles"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "Cargando puzle..."
+        },
+        {
+          "key": "hint",
+          "value": "Pista"
+        },
+        {
+          "key": "flawless",
+          "value": "Impecable"
+        },
+        {
+          "key": "greatJob",
+          "value": "¡Buen trabajo!"
+        },
+        {
+          "key": "cleared",
+          "value": "Completado"
+        },
+        {
+          "key": "levelCleared",
+          "value": "¡Nivel completado!"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "¡Nivel difícil superado!"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "Todas las flechas liberadas a la perfección."
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "¡Increíble! ¡Superaste este gran desafío!"
+        },
+        {
+          "key": "nextLevel",
+          "value": "Siguiente nivel"
+        },
+        {
+          "key": "replayLevel",
+          "value": "Reintentar nivel"
+        },
+        {
+          "key": "returnHome",
+          "value": "Menú principal"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 ¡Felicidades! ¡Completaste los 3,000 niveles!"
+        },
+        {
+          "key": "outOfLives",
+          "value": "¡Sin vidas!"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "¡Mira un breve anuncio para obtener +1 vida y continuar tu puzle!"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "Ver anuncio (+1 vida)"
+        },
+        {
+          "key": "free",
+          "value": "Gratis"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "Continuar con 3 vidas"
+        },
+        {
+          "key": "restartLevel",
+          "value": "Reiniciar nivel"
+        },
+        {
+          "key": "language",
+          "value": "Idioma"
+        },
+        {
+          "key": "vibrations",
+          "value": "Vibraciones"
+        },
+        {
+          "key": "sounds",
+          "value": "Sonidos"
+        },
+        {
+          "key": "darkMode",
+          "value": "Modo oscuro"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "Guía de trayectoria"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "Mostrar camino punteado al tocar"
+        },
+        {
+          "key": "boardTheme",
+          "value": "Tema del tablero"
+        },
+        {
+          "key": "autoRotate",
+          "value": "Rotación automática"
+        },
+        {
+          "key": "accountConnection",
+          "value": "Conexión de cuenta"
+        },
+        {
+          "key": "removeAds",
+          "value": "Quitar anuncios"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "Restaurar compras"
+        },
+        {
+          "key": "rateUs",
+          "value": "Califícanos"
+        },
+        {
+          "key": "writeUs",
+          "value": "Escríbenos"
+        },
+        {
+          "key": "howToPlay",
+          "value": "Cómo jugar"
+        },
+        {
+          "key": "privacy",
+          "value": "Privacidad"
+        },
+        {
+          "key": "termsOfService",
+          "value": "Términos de servicio"
+        },
+        {
+          "key": "resetProgress",
+          "value": "Restablecer progreso"
+        },
+        {
+          "key": "clearData",
+          "value": "Borrar datos"
+        },
+        {
+          "key": "confirmReset",
+          "value": "Confirmar restablecimiento"
+        },
+        {
+          "key": "cancel",
+          "value": "Cancelar"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "Vibraciones activadas"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "Vibraciones desactivadas"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "Sonidos activados"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "Sonidos desactivados"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "Modo oscuro activado"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "Modo claro activado"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "Guía de trayectoria activada"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "Guía de trayectoria desactivada"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "Tema del tablero"
+        },
+        {
+          "key": "guestConnected",
+          "value": "Cuenta de invitado conectada"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "Cuenta desconectada"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "Anuncios eliminados (¡100% sin anuncios!)"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "Anuncios activados"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "Todas las compras están actualizadas"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "¡Gracias por tus comentarios en el juego!"
+        },
+        {
+          "key": "supportContact",
+          "value": "Correo de soporte: support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "El progreso se guarda en este dispositivo. Usa Google AdMob para anuncios y Google Fonts."
+        },
+        {
+          "key": "termsNotice",
+          "value": "Términos de servicio: Gratis para jugar, 150 puzles en 3,000 niveles."
+        },
+        {
+          "key": "progressResetDone",
+          "value": "El progreso ha sido restablecido"
+        },
+        {
+          "key": "records",
+          "value": "Récords"
+        },
+        {
+          "key": "longestStreak",
+          "value": "Racha más larga"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "Mayor racha de victorias"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "Victorias perfectas"
+        },
+        {
+          "key": "milestones",
+          "value": "Hitos"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "Hitos de nivel"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "Hitos impecables"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "Niveles completados"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "Niveles dominados"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "Remove interstitial ads forever. Optional rewarded ads remain available."
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "Your levels, stars, hints, and streak are saved offline on this device. Uninstalling or clearing app data may remove local progress."
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "Rate your experience offline on this device (in-game feedback only)."
+        }
+      ]
+    },
+    {
+      "code": "fr",
+      "entries": [
+        {
+          "key": "home",
+          "value": "Accueil"
+        },
+        {
+          "key": "collection",
+          "value": "Collection"
+        },
+        {
+          "key": "settings",
+          "value": "Paramètres"
+        },
+        {
+          "key": "dayStreak",
+          "value": "Série de jours"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "FLÈCHE"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "PUZZLE DE TRAJET"
+        },
+        {
+          "key": "level",
+          "value": "Niveau"
+        },
+        {
+          "key": "hardLevel",
+          "value": "NIVEAU DIFFICILE"
+        },
+        {
+          "key": "continueBtn",
+          "value": "Continuer"
+        },
+        {
+          "key": "moves",
+          "value": "Coups"
+        },
+        {
+          "key": "parTarget",
+          "value": "Objectif Par"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "flèches restantes"
+        },
+        {
+          "key": "undo",
+          "value": "Annuler"
+        },
+        {
+          "key": "levels",
+          "value": "Niveaux"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "Chargement..."
+        },
+        {
+          "key": "hint",
+          "value": "Indice"
+        },
+        {
+          "key": "flawless",
+          "value": "Parfait"
+        },
+        {
+          "key": "greatJob",
+          "value": "Bravo"
+        },
+        {
+          "key": "cleared",
+          "value": "Réussi"
+        },
+        {
+          "key": "levelCleared",
+          "value": "Niveau réussi !"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "Niveau difficile conquis !"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "Toutes les flèches ont été libérées avec brio."
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "Incroyable ! Vous avez surmonté ce défi difficile !"
+        },
+        {
+          "key": "nextLevel",
+          "value": "Niveau suivant"
+        },
+        {
+          "key": "replayLevel",
+          "value": "Rejouer le niveau"
+        },
+        {
+          "key": "returnHome",
+          "value": "Menu principal"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 Félicitations ! Les 3 000 niveaux sont terminés !"
+        },
+        {
+          "key": "outOfLives",
+          "value": "Plus de vies !"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "Regardez une courte pub pour obtenir +1 vie et continuer !"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "Regarder la pub (+1 Vie)"
+        },
+        {
+          "key": "free",
+          "value": "Gratuit"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "Continuer avec 3 vies"
+        },
+        {
+          "key": "restartLevel",
+          "value": "Recommencer le niveau"
+        },
+        {
+          "key": "language",
+          "value": "Langue"
+        },
+        {
+          "key": "vibrations",
+          "value": "Vibrations"
+        },
+        {
+          "key": "sounds",
+          "value": "Sons"
+        },
+        {
+          "key": "darkMode",
+          "value": "Mode sombre"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "Guide de trajectoire"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "Afficher la ligne pointillée au survol"
+        },
+        {
+          "key": "boardTheme",
+          "value": "Thème du plateau"
+        },
+        {
+          "key": "autoRotate",
+          "value": "Rotation automatique"
+        },
+        {
+          "key": "accountConnection",
+          "value": "Connexion au compte"
+        },
+        {
+          "key": "removeAds",
+          "value": "Supprimer les pubs"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "Restaurer les achats"
+        },
+        {
+          "key": "rateUs",
+          "value": "Noter le jeu"
+        },
+        {
+          "key": "writeUs",
+          "value": "Nous écrire"
+        },
+        {
+          "key": "howToPlay",
+          "value": "Comment jouer"
+        },
+        {
+          "key": "privacy",
+          "value": "Confidentialité"
+        },
+        {
+          "key": "termsOfService",
+          "value": "Conditions d'utilisation"
+        },
+        {
+          "key": "resetProgress",
+          "value": "Réinitialiser le progrès"
+        },
+        {
+          "key": "clearData",
+          "value": "Effacer les données"
+        },
+        {
+          "key": "confirmReset",
+          "value": "Confirmer la réinitialisation"
+        },
+        {
+          "key": "cancel",
+          "value": "Annuler"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "Vibrations activées"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "Vibrations désactivées"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "Sons activés"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "Sons désactivés"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "Mode sombre activé"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "Mode clair activé"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "Guide de trajectoire activé"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "Guide de trajectoire désactivé"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "Thème du plateau"
+        },
+        {
+          "key": "guestConnected",
+          "value": "Compte invité connecté"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "Compte déconnecté"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "Publicités retirées (100% sans pub !)"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "Publicités activées"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "Tous vos achats sont à jour"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "Merci pour votre avis dans le jeu !"
+        },
+        {
+          "key": "supportContact",
+          "value": "Email de support : support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "La progression est enregistrée sur cet appareil. Utilise Google AdMob pour les pubs et Google Fonts."
+        },
+        {
+          "key": "termsNotice",
+          "value": "Conditions d'utilisation : Gratuit, 150 puzzles sur 3 000 niveaux."
+        },
+        {
+          "key": "progressResetDone",
+          "value": "Votre progression a été réinitialisée"
+        },
+        {
+          "key": "records",
+          "value": "Records"
+        },
+        {
+          "key": "longestStreak",
+          "value": "Plus longue série"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "Meilleure série de victoires"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "Victoires parfaites"
+        },
+        {
+          "key": "milestones",
+          "value": "Paliers"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "Paliers de niveaux"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "Paliers sans faute"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "Niveaux terminés"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "Niveaux maîtrisés"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "Remove interstitial ads forever. Optional rewarded ads remain available."
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "Your levels, stars, hints, and streak are saved offline on this device. Uninstalling or clearing app data may remove local progress."
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "Rate your experience offline on this device (in-game feedback only)."
+        }
+      ]
+    },
+    {
+      "code": "de",
+      "entries": [
+        {
+          "key": "home",
+          "value": "Start"
+        },
+        {
+          "key": "collection",
+          "value": "Sammlung"
+        },
+        {
+          "key": "settings",
+          "value": "Einstellungen"
+        },
+        {
+          "key": "dayStreak",
+          "value": "Tages-Serie"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "PFEIL"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "WEGE-RÄTSEL"
+        },
+        {
+          "key": "level",
+          "value": "Level"
+        },
+        {
+          "key": "hardLevel",
+          "value": "SCHWERES LEVEL"
+        },
+        {
+          "key": "continueBtn",
+          "value": "Fortsetzen"
+        },
+        {
+          "key": "moves",
+          "value": "Züge"
+        },
+        {
+          "key": "parTarget",
+          "value": "Par-Ziel"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "Pfeile übrig"
+        },
+        {
+          "key": "undo",
+          "value": "Rückgängig"
+        },
+        {
+          "key": "levels",
+          "value": "Level"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "Rätsel lädt..."
+        },
+        {
+          "key": "hint",
+          "value": "Hinweis"
+        },
+        {
+          "key": "flawless",
+          "value": "Makellos"
+        },
+        {
+          "key": "greatJob",
+          "value": "Super gemacht"
+        },
+        {
+          "key": "cleared",
+          "value": "Geschafft"
+        },
+        {
+          "key": "levelCleared",
+          "value": "Level geschafft!"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "Schweres Level gemeistert!"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "Alle Pfeile wurden fehlerfrei gelöst."
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "Großartig! Du hast diese harte Herausforderung gemeistert!"
+        },
+        {
+          "key": "nextLevel",
+          "value": "Nächstes Level"
+        },
+        {
+          "key": "replayLevel",
+          "value": "Level wiederholen"
+        },
+        {
+          "key": "returnHome",
+          "value": "Hauptmenü"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 Glückwunsch! Alle 3.000 Level wurden gelöst!"
+        },
+        {
+          "key": "outOfLives",
+          "value": "Keine Leben mehr!"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "Schau eine kurze Werbung an, um +1 Leben zu erhalten!"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "Werbung ansehen (+1 Leben)"
+        },
+        {
+          "key": "free",
+          "value": "Gratis"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "Mit 3 Leben fortfahren"
+        },
+        {
+          "key": "restartLevel",
+          "value": "Level neu starten"
+        },
+        {
+          "key": "language",
+          "value": "Sprache"
+        },
+        {
+          "key": "vibrations",
+          "value": "Vibration"
+        },
+        {
+          "key": "sounds",
+          "value": "Töne"
+        },
+        {
+          "key": "darkMode",
+          "value": "Dunkelmodus"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "Flugbahn-Hilfe"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "Gepunktete Linie bei Berührung anzeigen"
+        },
+        {
+          "key": "boardTheme",
+          "value": "Spielfeld-Design"
+        },
+        {
+          "key": "autoRotate",
+          "value": "Automatischer Wechsel"
+        },
+        {
+          "key": "accountConnection",
+          "value": "Konto-Verbindung"
+        },
+        {
+          "key": "removeAds",
+          "value": "Werbung entfernen"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "Käufe wiederherstellen"
+        },
+        {
+          "key": "rateUs",
+          "value": "Bewerten"
+        },
+        {
+          "key": "writeUs",
+          "value": "Schreiben"
+        },
+        {
+          "key": "howToPlay",
+          "value": "Spielanleitung"
+        },
+        {
+          "key": "privacy",
+          "value": "Datenschutz"
+        },
+        {
+          "key": "termsOfService",
+          "value": "Nutzungsbedingungen"
+        },
+        {
+          "key": "resetProgress",
+          "value": "Fortschritt zurücksetzen"
+        },
+        {
+          "key": "clearData",
+          "value": "Daten löschen"
+        },
+        {
+          "key": "confirmReset",
+          "value": "Zurücksetzen bestätigen"
+        },
+        {
+          "key": "cancel",
+          "value": "Abbrechen"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "Vibration aktiviert"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "Vibration deaktiviert"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "Töne aktiviert"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "Töne deaktiviert"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "Dunkelmodus aktiviert"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "Hellmodus aktiviert"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "Flugbahn-Hilfe aktiviert"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "Flugbahn-Hilfe deaktiviert"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "Spielfeld-Design"
+        },
+        {
+          "key": "guestConnected",
+          "value": "Gastkonto verbunden"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "Konto getrennt"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "Werbung entfernt (100% werbefrei!)"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "Werbung aktiviert"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "Alle Käufe sind aktuell"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "Danke für dein In-Game-Feedback!"
+        },
+        {
+          "key": "supportContact",
+          "value": "Support-E-Mail: support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "Der Fortschritt wird auf diesem Gerät gespeichert. Nutzt Google AdMob für Werbung und Google Fonts."
+        },
+        {
+          "key": "termsNotice",
+          "value": "Nutzungsbedingungen: Kostenlos spielbar, 150 Rätsel in 3.000 Leveln."
+        },
+        {
+          "key": "progressResetDone",
+          "value": "Fortschritt wurde zurückgesetzt"
+        },
+        {
+          "key": "records",
+          "value": "Rekorde"
+        },
+        {
+          "key": "longestStreak",
+          "value": "Längste Serie"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "Höchste Siegesserie"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "Perfekte Siege"
+        },
+        {
+          "key": "milestones",
+          "value": "Meilensteine"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "Level-Meilensteine"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "Makellose Meilensteine"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "Abgeschlossene Level"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "Gemeisterte Level"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "Remove interstitial ads forever. Optional rewarded ads remain available."
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "Your levels, stars, hints, and streak are saved offline on this device. Uninstalling or clearing app data may remove local progress."
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "Rate your experience offline on this device (in-game feedback only)."
+        }
+      ]
+    },
+    {
+      "code": "ja",
+      "entries": [
+        {
+          "key": "home",
+          "value": "ホーム"
+        },
+        {
+          "key": "collection",
+          "value": "コレクション"
+        },
+        {
+          "key": "settings",
+          "value": "設定"
+        },
+        {
+          "key": "dayStreak",
+          "value": "日連続記録"
+        },
+        {
+          "key": "arrowTitle",
+          "value": "ARROW"
+        },
+        {
+          "key": "pathPuzzle",
+          "value": "矢印迷路パズル"
+        },
+        {
+          "key": "level",
+          "value": "レベル"
+        },
+        {
+          "key": "hardLevel",
+          "value": "高難易度レベル"
+        },
+        {
+          "key": "continueBtn",
+          "value": "続ける"
+        },
+        {
+          "key": "moves",
+          "value": "手数"
+        },
+        {
+          "key": "parTarget",
+          "value": "目標手数"
+        },
+        {
+          "key": "arrowsLeft",
+          "value": "残りの矢印"
+        },
+        {
+          "key": "undo",
+          "value": "元に戻す"
+        },
+        {
+          "key": "levels",
+          "value": "レベル一覧"
+        },
+        {
+          "key": "loadingPuzzle",
+          "value": "パズルを読み込み中..."
+        },
+        {
+          "key": "hint",
+          "value": "ヒント"
+        },
+        {
+          "key": "flawless",
+          "value": "パーフェクト"
+        },
+        {
+          "key": "greatJob",
+          "value": "見事！"
+        },
+        {
+          "key": "cleared",
+          "value": "クリア"
+        },
+        {
+          "key": "levelCleared",
+          "value": "レベルクリア！"
+        },
+        {
+          "key": "hardLevelCleared",
+          "value": "ハードレベル完全制覇！"
+        },
+        {
+          "key": "allArrowsClearedDesc",
+          "value": "すべての矢印がきれいに脱出しました。"
+        },
+        {
+          "key": "hardLevelClearedDesc",
+          "value": "素晴らしい！難関レベルを見事に突破しました！"
+        },
+        {
+          "key": "nextLevel",
+          "value": "次のレベルへ"
+        },
+        {
+          "key": "replayLevel",
+          "value": "もう一度プレイ"
+        },
+        {
+          "key": "returnHome",
+          "value": "メインメニューへ"
+        },
+        {
+          "key": "allLevelsCelebration",
+          "value": "🎉 おめでとうございます！全3,000レベル完全制覇！"
+        },
+        {
+          "key": "outOfLives",
+          "value": "ライフがなくなりました！"
+        },
+        {
+          "key": "outOfLivesDesc",
+          "value": "短い動画広告を見てライフを+1回復し、続きからプレイしましょう！"
+        },
+        {
+          "key": "watchAdLife",
+          "value": "広告を見て+1回復"
+        },
+        {
+          "key": "free",
+          "value": "無料"
+        },
+        {
+          "key": "continueWithLives",
+          "value": "ライフ3で再開"
+        },
+        {
+          "key": "restartLevel",
+          "value": "レベルをやり直す"
+        },
+        {
+          "key": "language",
+          "value": "言語 (Language)"
+        },
+        {
+          "key": "vibrations",
+          "value": "バイブレーション"
+        },
+        {
+          "key": "sounds",
+          "value": "効果音"
+        },
+        {
+          "key": "darkMode",
+          "value": "ダークモード"
+        },
+        {
+          "key": "trajectoryGuide",
+          "value": "進行ルート表示"
+        },
+        {
+          "key": "trajectoryDesc",
+          "value": "タップ時に矢印の軌道を表示"
+        },
+        {
+          "key": "boardTheme",
+          "value": "ボードテーマ"
+        },
+        {
+          "key": "autoRotate",
+          "value": "自動切り替え"
+        },
+        {
+          "key": "accountConnection",
+          "value": "アカウント連携"
+        },
+        {
+          "key": "removeAds",
+          "value": "広告を非表示"
+        },
+        {
+          "key": "restorePurchases",
+          "value": "購入を復元"
+        },
+        {
+          "key": "rateUs",
+          "value": "評価する"
+        },
+        {
+          "key": "writeUs",
+          "value": "お問い合わせ"
+        },
+        {
+          "key": "howToPlay",
+          "value": "遊び方"
+        },
+        {
+          "key": "privacy",
+          "value": "プライバシーポリシー"
+        },
+        {
+          "key": "termsOfService",
+          "value": "利用規約"
+        },
+        {
+          "key": "resetProgress",
+          "value": "進行状況をリセット"
+        },
+        {
+          "key": "clearData",
+          "value": "データを削除"
+        },
+        {
+          "key": "confirmReset",
+          "value": "リセットを確定"
+        },
+        {
+          "key": "cancel",
+          "value": "キャンセル"
+        },
+        {
+          "key": "vibrationsEnabled",
+          "value": "バイブレーションを有効にしました"
+        },
+        {
+          "key": "vibrationsDisabled",
+          "value": "バイブレーションを無効にしました"
+        },
+        {
+          "key": "soundsEnabled",
+          "value": "効果音をオンにしました"
+        },
+        {
+          "key": "soundsDisabled",
+          "value": "効果音をオフにしました"
+        },
+        {
+          "key": "darkModeEnabled",
+          "value": "ダークモードをオンにしました"
+        },
+        {
+          "key": "lightModeEnabled",
+          "value": "ライトモードをオンにしました"
+        },
+        {
+          "key": "trajectoryEnabled",
+          "value": "進行ルート表示を有効にしました"
+        },
+        {
+          "key": "trajectoryDisabled",
+          "value": "進行ルート表示を無効にしました"
+        },
+        {
+          "key": "boardThemeToast",
+          "value": "ボードテーマ"
+        },
+        {
+          "key": "guestConnected",
+          "value": "ゲストアカウントを連携しました"
+        },
+        {
+          "key": "accountDisconnected",
+          "value": "アカウントの連携を解除しました"
+        },
+        {
+          "key": "adsRemoved",
+          "value": "広告を削除しました（完全広告なし！）"
+        },
+        {
+          "key": "adsEnabled",
+          "value": "広告が有効です"
+        },
+        {
+          "key": "purchasesUpToDate",
+          "value": "購入情報は最新です"
+        },
+        {
+          "key": "ratingThanks",
+          "value": "ゲーム内のフィードバックをありがとうございます！"
+        },
+        {
+          "key": "supportContact",
+          "value": "サポート宛先: support@arrowgo.app"
+        },
+        {
+          "key": "privacyNotice",
+          "value": "進行状況はこの端末に保存されます。広告にGoogle AdMob、フォント読み込みにGoogle Fontsを使用します。"
+        },
+        {
+          "key": "termsNotice",
+          "value": "利用規約: 無料プレイ・全3,000レベル（150パズル収録）。"
+        },
+        {
+          "key": "progressResetDone",
+          "value": "進行状況をリセットしました"
+        },
+        {
+          "key": "records",
+          "value": "記録"
+        },
+        {
+          "key": "longestStreak",
+          "value": "最長連続記録"
+        },
+        {
+          "key": "highestWinStreak",
+          "value": "最高連勝記録"
+        },
+        {
+          "key": "perfectSolves",
+          "value": "パーフェクトクリア"
+        },
+        {
+          "key": "milestones",
+          "value": "マイルストーン"
+        },
+        {
+          "key": "levelMilestones",
+          "value": "レベル到達度"
+        },
+        {
+          "key": "flawlessMilestones",
+          "value": "ノーミス達成度"
+        },
+        {
+          "key": "levelsCompleted",
+          "value": "クリア済みレベル"
+        },
+        {
+          "key": "levelsMastered",
+          "value": "マスターレベル"
+        },
+        {
+          "key": "removeAdsDesc",
+          "value": "Remove interstitial ads forever. Optional rewarded ads remain available."
+        },
+        {
+          "key": "deviceProgressTitle",
+          "value": "Device Progress"
+        },
+        {
+          "key": "deviceProgressDesc",
+          "value": "Your levels, stars, hints, and streak are saved offline on this device. Uninstalling or clearing app data may remove local progress."
+        },
+        {
+          "key": "rateUsDisclaimer",
+          "value": "Rate your experience offline on this device (in-game feedback only)."
+        }
+      ]
+    }
+  ]
+}

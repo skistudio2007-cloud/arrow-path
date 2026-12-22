@@ -2,16 +2,19 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Sparkles, ArrowRight, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
 import { GOOGLE_ADMOB_TEST_IDS } from '../utils/admob';
+import { LanguageCode, t } from '../utils/translations';
 
 interface InterstitialAdModalProps {
   isOpen: boolean;
   levelNumber: number;
+  lang?: LanguageCode;
   onClose: () => void;
 }
 
 export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
   isOpen,
   levelNumber,
+  lang = 'en',
   onClose,
 }) => {
   const [countdown, setCountdown] = useState<number>(5);
@@ -148,7 +151,7 @@ export const InterstitialAdModal: React.FC<InterstitialAdModalProps> = ({
                 onClick={handleClose}
                 className="w-full py-3 px-4 bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Continue to Level {levelNumber + 1}</span>
+                <span>{t(lang, 'continueToLevel')} {levelNumber + 1}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

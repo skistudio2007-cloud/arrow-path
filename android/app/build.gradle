@@ -1,8 +1,58 @@
 apply plugin: 'com.android.application'
 
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { stream ->
+        keystoreProperties.load(stream)
+    }
+}
+
+def getReleaseConfigValue = { String key, String envKey = null ->
+    def propVal = keystoreProperties.getProperty(key)
+    if (propVal != null && !propVal.trim().isEmpty()) {
+        return propVal.trim()
+    }
+    if (project.hasProperty(key)) {
+        def gradVal = project.property(key)?.toString()
+        if (gradVal != null && !gradVal.trim().isEmpty()) {
+            return gradVal.trim()
+        }
+    }
+    def effectiveEnvKey = envKey != null ? envKey : key
+    def envVal = System.getenv(effectiveEnvKey)
+    if (envVal != null && !envVal.trim().isEmpty()) {
+        return envVal.trim()
+    }
+    return null
+}
+
+def isReleaseBuildRequested = gradle.startParameter.taskNames.any { taskName ->
+    taskName.toLowerCase().contains("release")
+}
+
+def releaseStoreFilePath = getReleaseConfigValue("storeFile", "ARROWGO_STORE_FILE")
+def releaseStorePassword = getReleaseConfigValue("storePassword", "ARROWGO_STORE_PASSWORD")
+def releaseKeyAlias = getReleaseConfigValue("keyAlias", "ARROWGO_KEY_ALIAS")
+def releaseKeyPassword = getReleaseConfigValue("keyPassword", "ARROWGO_KEY_PASSWORD")
+
+def releaseAdMobAppId = getReleaseConfigValue("ADMOB_APP_ID", "ARROWGO_ADMOB_APP_ID")
+def releaseAdMobRewardedId = getReleaseConfigValue("ADMOB_REWARDED_ID", "ARROWGO_ADMOB_REWARDED_ID")
+def releaseAdMobInterstitialId = getReleaseConfigValue("ADMOB_INTERSTITIAL_ID", "ARROWGO_ADMOB_INTERSTITIAL_ID")
+
+def googleTestAdMobPrefix = "ca-app-pub-3940256099942544"
+
+def escapeBuildConfigString = { String value ->
+    if (value == null) return "\"\""
+    return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+}
+
 android {
     namespace = "com.arrowgo.puzzle"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        buildConfig = true
+    }
     defaultConfig {
         applicationId "com.arrowgo.puzzle"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -16,11 +66,79 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseStoreFilePath && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
+            release {
+                storeFile rootProject.file(releaseStoreFilePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
+        debug {
+            debuggable true
+            manifestPlaceholders = [
+                ADMOB_APP_ID: "ca-app-pub-3940256099942544~3347511713"
+            ]
+            buildConfigField "String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\""
+            buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\""
+        }
         release {
+            debuggable false
+            jniDebuggable false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (signingConfigs.findByName("release") != null) {
+                signingConfig signingConfigs.release
+            }
+            manifestPlaceholders = [
+                ADMOB_APP_ID: releaseAdMobAppId ?: ""
+            ]
+            buildConfigField "String", "ADMOB_REWARDED_ID", escapeBuildConfigString(releaseAdMobRewardedId)
+            buildConfigField "String", "ADMOB_INTERSTITIAL_ID", escapeBuildConfigString(releaseAdMobInterstitialId)
         }
+    }
+}
+
+if (isReleaseBuildRequested) {
+    def missingSigning = []
+    if (!releaseStoreFilePath) missingSigning << "storeFile (or ARROWGO_STORE_FILE)"
+    if (!releaseStorePassword) missingSigning << "storePassword (or ARROWGO_STORE_PASSWORD)"
+    if (!releaseKeyAlias) missingSigning << "keyAlias (or ARROWGO_KEY_ALIAS)"
+    if (!releaseKeyPassword) missingSigning << "keyPassword (or ARROWGO_KEY_PASSWORD)"
+    if (!missingSigning.isEmpty()) {
+        throw new GradleException(
+            "Release build aborted: missing release signing configuration (" + missingSigning.join(", ") + "). " +
+            "Configure them in android/keystore.properties or environment variables. Release builds cannot use the debug key."
+        )
+    }
+
+    def resolvedKeystoreFile = rootProject.file(releaseStoreFilePath)
+    if (!resolvedKeystoreFile.exists()) {
+        throw new GradleException(
+            "Release build aborted: configured release keystore file does not exist at: " + resolvedKeystoreFile.absolutePath
+        )
+    }
+
+    def missingAdMob = []
+    if (!releaseAdMobAppId) missingAdMob << "ADMOB_APP_ID (or ARROWGO_ADMOB_APP_ID)"
+    if (!releaseAdMobRewardedId) missingAdMob << "ADMOB_REWARDED_ID (or ARROWGO_ADMOB_REWARDED_ID)"
+    if (!releaseAdMobInterstitialId) missingAdMob << "ADMOB_INTERSTITIAL_ID (or ARROWGO_INTERSTITIAL_ID)"
+    if (!missingAdMob.isEmpty()) {
+        throw new GradleException(
+            "Release build aborted: missing production AdMob IDs (" + missingAdMob.join(", ") + "). " +
+            "Configure them in android/keystore.properties, gradle.properties, or environment variables."
+        )
+    }
+
+    if (releaseAdMobAppId.startsWith(googleTestAdMobPrefix) ||
+        releaseAdMobRewardedId.startsWith(googleTestAdMobPrefix) ||
+        releaseAdMobInterstitialId.startsWith(googleTestAdMobPrefix)) {
+        throw new GradleException(
+            "Release build aborted: Google test AdMob IDs (ca-app-pub-3940256099942544...) are not allowed in release builds."
+        )
     }
 }
 

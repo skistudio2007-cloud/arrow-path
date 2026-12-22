@@ -16,6 +16,27 @@ coverage/
 .gradle/
 **/build/
 android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
 android/.gradle/
 android/app/build/
 android/build/
+
+# Unity generated caches, builds & temporary outputs
+UnityArrowGo/Library/
+UnityArrowGo/Temp/
+UnityArrowGo/obj/
+UnityArrowGo/Obj/
+UnityArrowGo/Logs/
+UnityArrowGo/.utmp/
+UnityArrowGo/UserSettings/
+UnityArrowGo/.vs/
+UnityArrowGo/*.csproj
+UnityArrowGo/*.sln
+UnityBuilds/
+UnityThirdParty/
+Reports/v4_video_frames/
+Reports/video_frames/
+*.unitypackage
+

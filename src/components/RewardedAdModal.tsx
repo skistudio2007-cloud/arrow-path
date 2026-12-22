@@ -23,9 +23,11 @@ export const RewardedAdModal: React.FC<RewardedAdModalProps> = ({
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [adSound, setAdSound] = useState<boolean>(true);
   const timerRef = useRef<number | null>(null);
+  const claimedRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (isOpen) {
+      claimedRef.current = false;
       setSecondsLeft(5);
       setIsCompleted(false);
 
@@ -53,6 +55,8 @@ export const RewardedAdModal: React.FC<RewardedAdModalProps> = ({
   }, [isOpen]);
 
   const handleClaimReward = () => {
+    if (!isCompleted || claimedRef.current) return;
+    claimedRef.current = true;
     onRewardGranted(rewardType);
     onClose();
   };

@@ -50,7 +50,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
               >
                 {!hasRemovedAds && <span className="text-base">📺</span>}
                 <Heart className="w-4 h-4 fill-white text-white" />
-                <span>{hasRemovedAds ? '+1 Extra Life' : t(lang, 'watchAdLife')}</span>
+                <span>{hasRemovedAds ? t(lang, 'extraLifeShort') : t(lang, 'watchAdLife')}</span>
                 <span className="ml-1 text-[10px] uppercase font-extrabold tracking-wider bg-white/20 px-1.5 py-0.5 rounded-full">
                   {hasRemovedAds ? 'No Ads' : t(lang, 'free')}
                 </span>

@@ -128,8 +128,8 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             id="btn-hint"
             onClick={hintsCount > 0 ? onHint : (onWatchAdForHint ?? onHint)}
-            aria-label={hintsCount > 0 ? `${t(lang, 'hint')} (${hintsCount})` : 'Watch Ad for +1 Hint'}
-            title={hintsCount > 0 ? `${t(lang, 'hint')} (${hintsCount})` : 'Watch Ad for +1 Hint'}
+            aria-label={hintsCount > 0 ? `${t(lang, 'hint')} (${hintsCount})` : t(lang, 'watchAdForHintLabel')}
+            title={hintsCount > 0 ? `${t(lang, 'hint')} (${hintsCount})` : t(lang, 'watchAdForHintLabel')}
             className={`w-9 h-9 rounded-full ${isDarkMode ? 'bg-amber-950/40 hover:bg-amber-900/50 border-amber-700/60 text-amber-300' : 'bg-amber-50 hover:bg-amber-100 border-amber-200/70 text-amber-700'} active:scale-95 flex items-center justify-center transition-all cursor-pointer border relative`}
           >
             <Lightbulb className="w-4.5 h-4.5 stroke-[2.2]" />

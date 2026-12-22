@@ -118,7 +118,7 @@ export function computeCollectionBadges(stats: PlayerStats): Badge[] {
     {
       id: 'half_thousand',
       name: 'Maze Maestro',
-      description: 'Clear 500 hand-crafted puzzles.',
+      description: 'Clear 500 levels (150 puzzles across 3,000 levels).',
       icon: '👑',
       tier: 'gold',
       target: 500,

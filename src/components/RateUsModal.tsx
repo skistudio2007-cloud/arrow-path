@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, MessageSquareHeart, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { soundManager } from '../utils/audio';
+import { LanguageCode, t, TranslationKey } from '../utils/translations';
 
 export interface EmojiRatingOption {
   value: number;
   emoji: string;
-  label: string;
-  subtext: string;
+  labelKey: TranslationKey;
+  subtextKey: TranslationKey;
   accentBg: string;
   accentRing: string;
   accentText: string;
@@ -18,8 +19,8 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
   {
     value: 1,
     emoji: '😢',
-    label: 'Very Sad',
-    subtext: 'Sorry! Tell us what went wrong.',
+    labelKey: 'rateSadLabel',
+    subtextKey: 'rateSadDesc',
     accentBg: 'bg-rose-100 dark:bg-rose-950/60',
     accentRing: 'ring-rose-400 border-rose-400',
     accentText: 'text-rose-600 dark:text-rose-400',
@@ -28,8 +29,8 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
   {
     value: 2,
     emoji: '😕',
-    label: 'Not Great',
-    subtext: 'We want to make it better for you.',
+    labelKey: 'ratePoorLabel',
+    subtextKey: 'ratePoorDesc',
     accentBg: 'bg-orange-100 dark:bg-orange-950/60',
     accentRing: 'ring-orange-400 border-orange-400',
     accentText: 'text-orange-600 dark:text-orange-400',
@@ -38,8 +39,8 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
   {
     value: 3,
     emoji: '😐',
-    label: 'It’s Okay',
-    subtext: 'Got ideas to make it more fun?',
+    labelKey: 'rateOkayLabel',
+    subtextKey: 'rateOkayDesc',
     accentBg: 'bg-amber-100 dark:bg-amber-950/60',
     accentRing: 'ring-amber-400 border-amber-400',
     accentText: 'text-amber-600 dark:text-amber-400',
@@ -48,8 +49,8 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
   {
     value: 4,
     emoji: '😊',
-    label: 'Happy',
-    subtext: 'Awesome! Glad you are enjoying it!',
+    labelKey: 'rateHappyLabel',
+    subtextKey: 'rateHappyDesc',
     accentBg: 'bg-sky-100 dark:bg-sky-950/60',
     accentRing: 'ring-sky-400 border-sky-400',
     accentText: 'text-sky-600 dark:text-sky-400',
@@ -58,8 +59,8 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
   {
     value: 5,
     emoji: '🤩',
-    label: 'Super Happy',
-    subtext: 'Yay! Thank you for the love!',
+    labelKey: 'rateSuperLabel',
+    subtextKey: 'rateSuperDesc',
     accentBg: 'bg-indigo-100 dark:bg-indigo-950/60',
     accentRing: 'ring-[#5266fc] border-[#5266fc]',
     accentText: 'text-[#5266fc] dark:text-indigo-400',
@@ -70,6 +71,7 @@ export const EMOJI_RATINGS: EmojiRatingOption[] = [
 interface RateUsModalProps {
   isOpen: boolean;
   isDarkMode?: boolean;
+  lang?: LanguageCode;
   onClose: () => void;
   onSubmitted?: (rating: number) => void;
   onOpenWriteUs?: (rating: number) => void;
@@ -78,6 +80,7 @@ interface RateUsModalProps {
 export const RateUsModal: React.FC<RateUsModalProps> = ({
   isOpen,
   isDarkMode = false,
+  lang = 'en',
   onClose,
   onSubmitted,
   onOpenWriteUs,
@@ -182,11 +185,11 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
 
                 <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs uppercase tracking-wider mb-1">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Rating Saved</span>
+                  <span>{t(lang, 'feedbackSavedTitle')}</span>
                 </div>
 
                 <h2 className="text-xl font-extrabold tracking-tight">
-                  Thank You!
+                  {t(lang, 'thankYouTitle')}
                 </h2>
                 <p
                   className={`text-xs mt-1.5 leading-relaxed max-w-[260px] ${
@@ -194,8 +197,8 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                   }`}
                 >
                   {activeOption.value >= 4
-                    ? 'Your love keeps Arrow Go growing. Have fun solving puzzles!'
-                    : 'Thanks for letting us know! Would you like to share quick details so we can fix it?'}
+                    ? t(lang, 'rateHappyThanksDesc')
+                    : t(lang, 'rateSadThanksDesc')}
                 </p>
 
                 <div className="w-full flex flex-col gap-2 mt-5">
@@ -210,7 +213,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                       className="w-full py-3 rounded-full bg-[#5266fc] hover:bg-[#4357ee] text-white font-bold text-sm shadow-md active:scale-96 transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <MessageSquareHeart className="w-4 h-4" />
-                      <span>Write Feedback</span>
+                      <span>{t(lang, 'writeFeedbackBtn')}</span>
                     </button>
                   )}
                   <button
@@ -225,7 +228,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                         : 'bg-white border border-[#dce4f5] text-[#3a476b] hover:bg-[#f2f6ff]'
                     }`}
                   >
-                    Continue Playing
+                    {t(lang, 'continuePlayingBtn')}
                   </button>
                 </div>
               </motion.div>
@@ -263,7 +266,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                   </motion.div>
 
                   <h2 className="text-xl font-extrabold tracking-tight mt-3">
-                    Enjoying Arrow Go?
+                    {t(lang, 'rateUsTitle')}
                   </h2>
                   <p
                     className={`text-xs font-medium mt-1 min-h-[18px] transition-colors ${
@@ -275,9 +278,16 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                     }`}
                   >
                     {activeOption
-                      ? `${activeOption.label} — ${activeOption.subtext}`
-                      : 'Tap a live emoji below from sad to happy'}
+                      ? `${t(lang, activeOption.labelKey)} — ${t(lang, activeOption.subtextKey)}`
+                      : t(lang, 'rateUsPrompt')}
                   </p>
+                  <span
+                    className={`text-[10px] font-semibold mt-1 ${
+                      isDarkMode ? 'text-slate-500' : 'text-[#8c99b5]'
+                    }`}
+                  >
+                    {t(lang, 'rateUsLocalNote')}
+                  </span>
                 </div>
 
                 {/* Live 5-Emoji Scale: Sad -> Happy */}
@@ -313,7 +323,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                                 ease: 'easeInOut',
                               }
                         }
-                        aria-label={`Rate ${option.value} out of 5: ${option.label}`}
+                        aria-label={`${option.value}/5 ${t(lang, option.labelKey)}`}
                         className={`flex flex-col items-center justify-center py-2.5 rounded-2xl border-2 cursor-pointer transition-colors ${
                           isSelected
                             ? `${option.accentBg} ${option.accentRing} ring-2 shadow-md`
@@ -336,8 +346,8 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                     isDarkMode ? 'text-slate-500' : 'text-[#8c99b5]'
                   }`}
                 >
-                  <span>Sad</span>
-                  <span>Happy</span>
+                  <span>{t(lang, 'sadLabel')}</span>
+                  <span>{t(lang, 'happyLabel')}</span>
                 </div>
 
                 {/* Actions */}
@@ -356,7 +366,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                     }`}
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>Submit Rating</span>
+                    <span>{t(lang, 'saveFeedbackBtn')}</span>
                   </button>
 
                   <button
@@ -369,7 +379,7 @@ export const RateUsModal: React.FC<RateUsModalProps> = ({
                         : 'text-[#7c89a6] hover:text-[#384461]'
                     }`}
                   >
-                    Maybe Later
+                    {t(lang, 'maybeLaterBtn')}
                   </button>
                 </div>
               </>

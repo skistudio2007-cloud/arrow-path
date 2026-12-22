@@ -1,22 +1,52 @@
-// Official Google AdMob Android Test Ad Unit IDs
-// Documentation: https://developers.google.com/admob/android/test-ads
+/// <reference types="vite/client" />
 
-export const GOOGLE_ADMOB_TEST_IDS = {
-  // Sample AdMob App ID for Android
-  APP_ID: 'ca-app-pub-3940256099942544~3347511713',
+export const IS_DEBUG_WEB_BUILD =
+  import.meta.env?.DEV === true || import.meta.env?.MODE === 'debug';
 
-  // Rewarded Video Ad Unit ID (Used for Hints and Extra Lives)
-  REWARDED_VIDEO: 'ca-app-pub-3940256099942544/5224354917',
+export const GOOGLE_ADMOB_TEST_IDS = IS_DEBUG_WEB_BUILD
+  ? {
+      APP_ID: 'ca-app-pub-3940256099942544~3347511713',
+      REWARDED_VIDEO: 'ca-app-pub-3940256099942544/5224354917',
+      INTERSTITIAL: 'ca-app-pub-3940256099942544/1033173712',
+      BANNER: 'ca-app-pub-3940256099942544/6300978111',
+      REWARDED_INTERSTITIAL: 'ca-app-pub-3940256099942544/5354046379',
+    }
+  : {
+      APP_ID: '',
+      REWARDED_VIDEO: '',
+      INTERSTITIAL: '',
+      BANNER: '',
+      REWARDED_INTERSTITIAL: '',
+    };
 
-  // Interstitial Ad Unit ID (Used for Level 15, 20, 25, 30, ...)
-  INTERSTITIAL: 'ca-app-pub-3940256099942544/1033173712',
+export function getConfiguredAdMobIds() {
+  if (IS_DEBUG_WEB_BUILD) {
+    return {
+      appId: GOOGLE_ADMOB_TEST_IDS.APP_ID,
+      rewardedId: GOOGLE_ADMOB_TEST_IDS.REWARDED_VIDEO,
+      interstitialId: GOOGLE_ADMOB_TEST_IDS.INTERSTITIAL,
+    };
+  }
 
-  // Standard Banner Ad Unit ID
-  BANNER: 'ca-app-pub-3940256099942544/6300978111',
+  const appId =
+    typeof import.meta.env !== 'undefined'
+      ? String(import.meta.env.VITE_ADMOB_APP_ID || '').trim()
+      : '';
+  const rewardedId =
+    typeof import.meta.env !== 'undefined'
+      ? String(import.meta.env.VITE_ADMOB_REWARDED_ID || '').trim()
+      : '';
+  const interstitialId =
+    typeof import.meta.env !== 'undefined'
+      ? String(import.meta.env.VITE_ADMOB_INTERSTITIAL_ID || '').trim()
+      : '';
 
-  // Rewarded Interstitial Ad Unit ID
-  REWARDED_INTERSTITIAL: 'ca-app-pub-3940256099942544/5354046379',
-} as const;
+  return {
+    appId: appId.startsWith('ca-app-pub-3940256099942544') ? '' : appId,
+    rewardedId: rewardedId.startsWith('ca-app-pub-3940256099942544') ? '' : rewardedId,
+    interstitialId: interstitialId.startsWith('ca-app-pub-3940256099942544') ? '' : interstitialId,
+  };
+}
 
 /**
  * Checks whether an interstitial ad should be triggered for a completed level.

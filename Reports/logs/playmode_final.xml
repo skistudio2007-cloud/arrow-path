@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.0297032">
+  <test-suite type="TestSuite" id="1010" name="Arrow Go" fullname="Arrow Go" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.029703" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="ArrowGo.PlayModeTests.dll" fullname="C:/Users/skirf/Downloads/arrow-path/UnityArrowGo/Library/ScriptAssemblies/ArrowGo.PlayModeTests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.020137" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1006" name="ArrowGo" fullname="ArrowGo" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.019450" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="ArrowGo.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.009224" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1008" name="PlayMode" fullname="ArrowGo.Tests.PlayMode" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="14.000502" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="ArrowGoPlayModeTests" fullname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests" classname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:25Z" duration="13.990975" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="CaptureAll720x1594ScreenshotsAndAnimationDemoFrames" fullname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests.CaptureAll720x1594ScreenshotsAndAnimationDemoFrames" methodname="CaptureAll720x1594ScreenshotsAndAnimationDemoFrames" classname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests" runstate="Runnable" seed="137696400" result="Passed" start-time="2026-12-20 15:34:11Z" end-time="2026-12-20 15:34:21Z" duration="10.303084" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[RENDER_METRIC] Editor720x1594_120Frames AvgFrameMs=8.35, ApproxFPS=119.8, AllocatedMB=154.23, MonoHeapMB=21.04, VideoFramesCaptured=115
+]]></output>
+              </test-case>
+              <test-case id="1002" name="GameController_PlaysCompletesUndoesAndCelebratesDirectToHome" fullname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests.GameController_PlaysCompletesUndoesAndCelebratesDirectToHome" methodname="GameController_PlaysCompletesUndoesAndCelebratesDirectToHome" classname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests" runstate="Runnable" seed="306254110" result="Passed" start-time="2026-12-20 15:34:22Z" end-time="2026-12-20 15:34:25Z" duration="3.437589" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="StressTest_25ConsecutiveLevels_BoundedMemoryAndRapidTransitions" fullname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests.StressTest_25ConsecutiveLevels_BoundedMemoryAndRapidTransitions" methodname="StressTest_25ConsecutiveLevels_BoundedMemoryAndRapidTransitions" classname="ArrowGo.Tests.PlayMode.ArrowGoPlayModeTests" runstate="Runnable" seed="1904979425" result="Passed" start-time="2026-12-20 15:34:25Z" end-time="2026-12-20 15:34:25Z" duration="0.237090" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[PLAYMODE_METRIC] Consecutive25Levels TotalTransitionMs=210.1, AvgTransitionMs=8.40, AllocatedMemStartMB=151.52, AllocatedMemEndMB=151.98, DeltaMB=0.46
+Saving results to: c:\Users\skirf\Downloads\arrow-path\Reports\logs\playmode_final.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

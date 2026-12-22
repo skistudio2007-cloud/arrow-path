@@ -5,7 +5,7 @@ import {
   Waves,
   Volume2,
   Moon,
-  User,
+  HardDrive,
   Ban,
   RotateCcw,
   Star,
@@ -19,6 +19,7 @@ import {
   Check,
   HelpCircle,
   Tv,
+  X,
 } from 'lucide-react';
 import { GameSettings } from './SettingsModal';
 import { THEMES } from '../utils/levels';
@@ -31,6 +32,8 @@ interface SettingsScreenProps {
   settings: GameSettings;
   currentLanguage: LanguageCode;
   userRating?: number | null;
+  isBillingConfigured?: boolean;
+  showTestAdsSection?: boolean;
   onUpdateSettings: (newSettings: GameSettings) => void;
   onSelectLanguage: (lang: LanguageCode) => void;
   onResetProgress: () => void;
@@ -46,6 +49,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   settings,
   currentLanguage,
   userRating = null,
+  isBillingConfigured = false,
+  showTestAdsSection = false,
   onUpdateSettings,
   onSelectLanguage,
   onResetProgress,
@@ -56,20 +61,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onTestInterstitialAd,
   onBackToGame,
 }) => {
-  const [accountConnected, setAccountConnected] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('arrowgo_account_connected') === 'true';
-    } catch {
-      return false;
-    }
-  });
-  const [removeAds, setRemoveAds] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('arrowgo_remove_ads') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [showPrivacyInfo, setShowPrivacyInfo] = useState<boolean>(false);
 
   const [showLanguagePicker, setShowLanguagePicker] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
@@ -411,102 +403,82 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           )}
         </div>
 
-        {/* Card 3: Account Connection */}
-        <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs p-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-3 text-[#2c3858]">
-            <User className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'accountConnection')}</span>
-          </div>
-          <ToggleSwitch
-            id="switch-account"
-            checked={accountConnected}
-            onChange={() => {
-              const next = !accountConnected;
-              setAccountConnected(next);
-              try {
-                localStorage.setItem('arrowgo_account_connected', String(next));
-              } catch {}
-              showToast(next ? t(currentLanguage, 'guestConnected') : t(currentLanguage, 'accountDisconnected'));
-            }}
-          />
-        </div>
-
-        {/* Card 4: Purchases */}
-        <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
-          {/* Remove Ads */}
-          <div className="flex items-center justify-between p-3.5">
-            <div className="flex items-center gap-3 text-[#2c3858]">
-              <Ban className="w-5 h-5 text-[#425070]" />
-              <span className="font-bold text-sm">{t(currentLanguage, 'removeAds')}</span>
-            </div>
-            <ToggleSwitch
-              id="switch-remove-ads"
-              checked={removeAds}
-              onChange={() => {
-                const next = !removeAds;
-                setRemoveAds(next);
-                try {
-                  localStorage.setItem('arrowgo_remove_ads', String(next));
-                } catch {}
-                showToast(next ? t(currentLanguage, 'adsRemoved') : t(currentLanguage, 'adsEnabled'));
-              }}
-            />
-          </div>
-
-          {/* Restore Purchases */}
-          <div
-            onClick={() => showToast(t(currentLanguage, 'purchasesUpToDate'))}
-            className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
-          >
-            <RotateCcw className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'restorePurchases')}</span>
-          </div>
-        </div>
-
-        {/* Card: Google AdMob Test Ads */}
-        <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
-          <div className="px-3.5 py-2.5 bg-[#eef4ff] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-700 border border-amber-500/30">
-                AdMob
-              </span>
-              <span className="font-extrabold text-xs text-[#2c3858]">Google AdMob Test Ads</span>
-            </div>
-            <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-              Active
+        {/* Card 3: Local Progress Info (no account sign-in or cloud sync) */}
+        <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs p-3.5 flex items-start gap-3">
+          <HardDrive className="w-5 h-5 text-[#425070] shrink-0 mt-0.5" />
+          <div className="flex flex-col">
+            <span className="font-bold text-sm text-[#2c3858]">{t(currentLanguage, 'localProgressTitle')}</span>
+            <span className="text-[11px] text-[#8694b2] font-medium mt-0.5">
+              {t(currentLanguage, 'localProgressDesc')}
             </span>
           </div>
-
-          {/* Test Rewarded Video */}
-          <div
-            onClick={onTestRewardedAd}
-            className="flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
-          >
-            <div className="flex items-center gap-3">
-              <Tv className="w-5 h-5 text-[#425070]" />
-              <div className="flex flex-col">
-                <span className="font-bold text-sm">Test Rewarded Video</span>
-                <span className="text-[11px] text-[#8694b2] font-medium">Watch test ad to earn +1 Hint</span>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-[#8694b2]" />
-          </div>
-
-          {/* Test Interstitial Ad */}
-          <div
-            onClick={onTestInterstitialAd}
-            className="flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
-          >
-            <div className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-[#425070]" />
-              <div className="flex flex-col">
-                <span className="font-bold text-sm">Test Interstitial Ad</span>
-                <span className="text-[11px] text-[#8694b2] font-medium">Full-screen test ad (Level 15, 20, 25...)</span>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-[#8694b2]" />
-          </div>
         </div>
+
+        {/* Card 4: Purchases (shown only when real billing is configured) */}
+        {isBillingConfigured && (
+          <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
+            <div className="flex items-center justify-between p-3.5">
+              <div className="flex items-center gap-3 text-[#2c3858]">
+                <Ban className="w-5 h-5 text-[#425070]" />
+                <span className="font-bold text-sm">{t(currentLanguage, 'removeAds')}</span>
+              </div>
+            </div>
+            <div
+              onClick={() => showToast(t(currentLanguage, 'purchasesUpToDate'))}
+              className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+            >
+              <RotateCcw className="w-5 h-5 text-[#425070]" />
+              <span className="font-bold text-sm">{t(currentLanguage, 'restorePurchases')}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Card: Google AdMob Test Ads (hidden in release UI) */}
+        {showTestAdsSection && (
+          <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
+            <div className="px-3.5 py-2.5 bg-[#eef4ff] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-700 border border-amber-500/30">
+                  AdMob
+                </span>
+                <span className="font-extrabold text-xs text-[#2c3858]">Google AdMob Test Ads</span>
+              </div>
+              <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                Debug
+              </span>
+            </div>
+
+            {/* Test Rewarded Video */}
+            <div
+              onClick={onTestRewardedAd}
+              className="flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+            >
+              <div className="flex items-center gap-3">
+                <Tv className="w-5 h-5 text-[#425070]" />
+                <div className="flex flex-col">
+                  <span className="font-bold text-sm">Test Rewarded Video</span>
+                  <span className="text-[11px] text-[#8694b2] font-medium">Watch test ad to earn +1 Hint</span>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-[#8694b2]" />
+            </div>
+
+            {/* Test Interstitial Ad */}
+            <div
+              onClick={onTestInterstitialAd}
+              className="flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+            >
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-5 h-5 text-[#425070]" />
+                <div className="flex flex-col">
+                  <span className="font-bold text-sm">Test Interstitial Ad</span>
+                  <span className="text-[11px] text-[#8694b2] font-medium">Full-screen test ad (Level 15, 20, 25...)</span>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-[#8694b2]" />
+            </div>
+          </div>
+        )}
 
         {/* Card 5: Feedback & Help */}
         <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
@@ -562,13 +534,18 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* Card 6: Legal & Danger Zone */}
         <div className="bg-[#f8faff] rounded-2xl border border-[#e5ebf7] shadow-2xs divide-y divide-[#edf1f9] overflow-hidden">
-          <div
-            onClick={() => showToast(t(currentLanguage, 'privacyNotice'))}
-            className="flex items-center gap-3 p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858]"
+          <button
+            type="button"
+            id="btn-settings-privacy"
+            onClick={() => setShowPrivacyInfo(true)}
+            className="w-full flex items-center justify-between p-3.5 hover:bg-[#f1f5fc] transition-colors cursor-pointer text-[#2c3858] text-left"
           >
-            <FileText className="w-5 h-5 text-[#425070]" />
-            <span className="font-bold text-sm">{t(currentLanguage, 'privacy')}</span>
-          </div>
+            <div className="flex items-center gap-3">
+              <FileText className="w-5 h-5 text-[#425070]" />
+              <span className="font-bold text-sm">{t(currentLanguage, 'privacy')}</span>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[#8694b2]" />
+          </button>
 
           <div
             onClick={() => showToast(t(currentLanguage, 'termsNotice'))}
@@ -618,6 +595,60 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Readable Privacy Information Dialog */}
+      {showPrivacyInfo && (
+        <div
+          id="privacy-info-backdrop"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+        >
+          <div
+            id="privacy-info-modal"
+            className={`w-full max-w-sm rounded-3xl p-5 shadow-2xl border relative ${
+              settings.darkMode
+                ? 'bg-[#151d2f] border-[#26324b] text-white'
+                : 'bg-white border-[#dce5f7] text-[#1e2746]'
+            }`}
+          >
+            <button
+              type="button"
+              id="btn-close-privacy-info"
+              onClick={() => setShowPrivacyInfo(false)}
+              aria-label={t(currentLanguage, 'closeBtn')}
+              className={`absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${
+                settings.darkMode ? 'bg-slate-800 text-slate-300' : 'bg-neutral-100 text-neutral-600'
+              }`}
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2.5 pr-8 mb-3">
+              <FileText className="w-5 h-5 text-[#5266fc]" />
+              <h2 className="text-lg font-extrabold tracking-tight">
+                {t(currentLanguage, 'privacy')}
+              </h2>
+            </div>
+
+            <ul
+              className={`space-y-2.5 text-xs sm:text-sm leading-relaxed list-disc pl-5 ${
+                settings.darkMode ? 'text-slate-300' : 'text-[#425070]'
+              }`}
+            >
+              <li>{t(currentLanguage, 'privacyStoragePoint')}</li>
+              <li>{t(currentLanguage, 'privacyAdsPoint')}</li>
+              <li>{t(currentLanguage, 'privacyFontsPoint')}</li>
+            </ul>
+
+            <button
+              type="button"
+              onClick={() => setShowPrivacyInfo(false)}
+              className="w-full py-3 mt-5 rounded-full bg-[#5266fc] hover:bg-[#4357ee] text-white font-bold text-sm cursor-pointer active:scale-96 transition-all"
+            >
+              {t(currentLanguage, 'closeBtn')}
+            </button>
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 };

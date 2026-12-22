@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
 import { LayoutGrid, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { fireConfetti, resetConfetti } from './utils/confettiHelper';
@@ -11,10 +11,34 @@ import { BottomNavBar, TabType } from './components/BottomNavBar';
 import { VictoryModal } from './components/VictoryModal';
 import { GameOverModal } from './components/GameOverModal';
 import { LevelSelectModal } from './components/LevelSelectModal';
-import { RewardedAdModal, RewardType } from './components/RewardedAdModal';
-import { InterstitialAdModal } from './components/InterstitialAdModal';
-import { shouldTriggerInterstitial } from './utils/admob';
-import { showRewardedVideoAd, showInterstitialAd } from './utils/admobService';
+import type { RewardType } from './components/RewardedAdModal';
+import { shouldTriggerInterstitial, IS_DEBUG_WEB_BUILD } from './utils/admob';
+
+const DebugRewardedAdModal =
+  import.meta.env.DEV || import.meta.env.MODE === 'debug'
+    ? lazy(() =>
+        import('./components/RewardedAdModal').then((m) => ({
+          default: m.RewardedAdModal,
+        }))
+      )
+    : null;
+
+const DebugInterstitialAdModal =
+  import.meta.env.DEV || import.meta.env.MODE === 'debug'
+    ? lazy(() =>
+        import('./components/InterstitialAdModal').then((m) => ({
+          default: m.InterstitialAdModal,
+        }))
+      )
+    : null;
+import {
+  showRewardedVideoAd,
+  showInterstitialAd,
+  hasVerifiedAdRemoval,
+  IS_BILLING_CONFIGURED,
+  detectNativeDebugBuild,
+  isDebugAdsUiAllowed,
+} from './utils/admobService';
 
 import { HowToPlayModal } from './components/HowToPlayModal';
 import { DailyStreakModal } from './components/DailyStreakModal';
@@ -229,26 +253,36 @@ export default function App() {
   const [activeAdReward, setActiveAdReward] = useState<RewardType | null>(null);
   const [activeInterstitialLevel, setActiveInterstitialLevel] = useState<number | null>(null);
   const [rewardToast, setRewardToast] = useState<string | null>(null);
+  const rewardToastTimerRef = useRef<number | null>(null);
 
-  // Remove Ads reactive state synced with localStorage
-  const [isAdsRemoved, setIsAdsRemoved] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('arrowgo_remove_ads') === 'true';
-    } catch {
-      return false;
+  const showTimedToast = useCallback((msg: string, durationMs = 2800) => {
+    setRewardToast(msg);
+    if (rewardToastTimerRef.current) {
+      clearTimeout(rewardToastTimerRef.current);
     }
-  });
+    rewardToastTimerRef.current = window.setTimeout(() => {
+      rewardToastTimerRef.current = null;
+      setRewardToast(null);
+    }, durationMs);
+  }, []);
 
+  // Verified ad removal status (false until real billing + Remove Ads product exist)
+  const isAdsRemoved = hasVerifiedAdRemoval();
+
+  // Detect native Android BuildConfig.DEBUG so release APKs never show test-ad UI
+  const [nativeDebugBuild, setNativeDebugBuild] = useState<boolean | null>(
+    IS_DEBUG_WEB_BUILD ? true : null
+  );
   useEffect(() => {
-    const checkRemoveAds = () => {
-      try {
-        setIsAdsRemoved(localStorage.getItem('arrowgo_remove_ads') === 'true');
-      } catch {}
+    let active = true;
+    detectNativeDebugBuild().then((isDebug) => {
+      if (active) setNativeDebugBuild(isDebug);
+    });
+    return () => {
+      active = false;
     };
-    checkRemoveAds();
-    window.addEventListener('storage', checkRemoveAds);
-    return () => window.removeEventListener('storage', checkRemoveAds);
-  }, [activeTab]);
+  }, []);
+  const showTestAdsSection = isDebugAdsUiAllowed(nativeDebugBuild);
 
   // Sync sound manager enabled state with settings
   const handleUpdateSettings = useCallback((newSettings: GameSettings) => {
@@ -610,11 +644,6 @@ export default function App() {
 
     const completedLevelNum = currentLevelId;
 
-    let isRemoveAds = false;
-    try {
-      isRemoveAds = localStorage.getItem('arrowgo_remove_ads') === 'true';
-    } catch {}
-
     // Show full celebration animation (~1800ms) on the completed level,
     // and then smoothly transition directly to Home screen
     winningAnimTimeoutRef.current = window.setTimeout(() => {
@@ -657,16 +686,18 @@ export default function App() {
         }
       };
 
-      if (shouldTriggerInterstitial(completedLevelNum) && !isRemoveAds) {
+      if (shouldTriggerInterstitial(completedLevelNum) && !hasVerifiedAdRemoval()) {
         showInterstitialAd(
           () => {
             setCurrentScreen('tabs');
             setActiveTab('home');
             scheduleRateUsAfterLevel5();
           },
-          () => {
-            setActiveInterstitialLevel(completedLevelNum);
-          }
+          IS_DEBUG_WEB_BUILD
+            ? () => {
+                setActiveInterstitialLevel(completedLevelNum);
+              }
+            : undefined
         );
       } else {
         setCurrentScreen('tabs');
@@ -778,17 +809,14 @@ export default function App() {
         // Ignore
       }
 
-      let isRemoveAds = false;
-      try {
-        isRemoveAds = localStorage.getItem('arrowgo_remove_ads') === 'true';
-      } catch {}
-
-      if (shouldTriggerInterstitial(completedLevelNum) && !isRemoveAds) {
+      if (shouldTriggerInterstitial(completedLevelNum) && !hasVerifiedAdRemoval()) {
         showInterstitialAd(
           () => {},
-          () => {
-            setActiveInterstitialLevel(completedLevelNum);
-          }
+          IS_DEBUG_WEB_BUILD
+            ? () => {
+                setActiveInterstitialLevel(completedLevelNum);
+              }
+            : undefined
         );
       }
     } else {
@@ -835,13 +863,7 @@ export default function App() {
 
   const handleHint = () => {
     if (hintsCount <= 0) {
-      try {
-        if (localStorage.getItem('arrowgo_remove_ads') === 'true') {
-          handleRewardGranted('hint');
-          return;
-        }
-      } catch {}
-      setActiveAdReward('hint');
+      handleWatchAdForHint();
       return;
     }
 
@@ -867,29 +889,21 @@ export default function App() {
   };
 
   const handleWatchAdForLife = () => {
-    try {
-      if (localStorage.getItem('arrowgo_remove_ads') === 'true') {
-        handleRewardGranted('life');
-        return;
-      }
-    } catch {}
-    showRewardedVideoAd(
-      () => handleRewardGranted('life'),
-      () => setActiveAdReward('life')
-    );
+    showRewardedVideoAd({
+      onReward: () => handleRewardGranted('life'),
+      onUnavailable: () => showTimedToast(t(currentLanguage, 'adUnavailableMsg'), 2800),
+      onClosedEarly: () => showTimedToast(t(currentLanguage, 'adClosedEarlyMsg'), 2600),
+      fallbackToModal: IS_DEBUG_WEB_BUILD ? () => setActiveAdReward('life') : undefined,
+    });
   };
 
   const handleWatchAdForHint = () => {
-    try {
-      if (localStorage.getItem('arrowgo_remove_ads') === 'true') {
-        handleRewardGranted('hint');
-        return;
-      }
-    } catch {}
-    showRewardedVideoAd(
-      () => handleRewardGranted('hint'),
-      () => setActiveAdReward('hint')
-    );
+    showRewardedVideoAd({
+      onReward: () => handleRewardGranted('hint'),
+      onUnavailable: () => showTimedToast(t(currentLanguage, 'adUnavailableMsg'), 2800),
+      onClosedEarly: () => showTimedToast(t(currentLanguage, 'adClosedEarlyMsg'), 2600),
+      fallbackToModal: IS_DEBUG_WEB_BUILD ? () => setActiveAdReward('hint') : undefined,
+    });
   };
 
   const handleRewardGranted = (type: RewardType) => {
@@ -897,8 +911,7 @@ export default function App() {
       setLives((prev) => Math.max(1, prev + 1));
       setIsGameOver(false);
       soundManager.playReward();
-      setRewardToast('❤️ +1 Extra Life Granted!');
-      setTimeout(() => setRewardToast(null), 3000);
+      showTimedToast(t(currentLanguage, 'extraLifeGranted'), 3000);
     } else if (type === 'hint') {
       // Exactly 1 hint added to inventory
       setHintsCount((prev) => {
@@ -911,8 +924,7 @@ export default function App() {
         return next;
       });
       soundManager.playReward();
-      setRewardToast('💡 +1 Free Hint Added!');
-      setTimeout(() => setRewardToast(null), 3000);
+      showTimedToast(t(currentLanguage, 'freeHintAdded'), 3000);
     }
   };
 
@@ -1004,6 +1016,8 @@ export default function App() {
                 settings={settings}
                 currentLanguage={currentLanguage}
                 userRating={userRating}
+                isBillingConfigured={IS_BILLING_CONFIGURED}
+                showTestAdsSection={showTestAdsSection}
                 onSelectLanguage={handleSelectLanguage}
                 onUpdateSettings={handleUpdateSettings}
                 onResetProgress={handleResetProgress}
@@ -1018,16 +1032,19 @@ export default function App() {
                   setIsWriteUsOpen(true);
                 }}
                 onBackToGame={() => setCurrentScreen('game')}
-                onTestRewardedAd={() => handleWatchAdForHint()}
-                onTestInterstitialAd={() => {
-                  showInterstitialAd(
-                    () => {
-                      setRewardToast('🎬 Interstitial Ad Completed!');
-                      setTimeout(() => setRewardToast(null), 2500);
-                    },
-                    () => setActiveInterstitialLevel(15)
-                  );
-                }}
+                onTestRewardedAd={showTestAdsSection ? () => handleWatchAdForHint() : undefined}
+                onTestInterstitialAd={
+                  showTestAdsSection
+                    ? () => {
+                        showInterstitialAd(
+                          () => {
+                            showTimedToast('🎬 Interstitial Ad Completed!', 2500);
+                          },
+                          IS_DEBUG_WEB_BUILD ? () => setActiveInterstitialLevel(15) : undefined
+                        );
+                      }
+                    : undefined
+                }
               />
             )}
           </AnimatePresence>
@@ -1308,24 +1325,32 @@ export default function App() {
             hasRemovedAds={isAdsRemoved}
           />
 
-          {/* Rewarded Video Ad Modal */}
-          <RewardedAdModal
-            isOpen={activeAdReward !== null}
-            rewardType={activeAdReward || 'life'}
-            onClose={() => setActiveAdReward(null)}
-            onRewardGranted={handleRewardGranted}
-          />
+          {/* Simulated Ad Modals (rendered only in debug/dev builds) */}
+          {DebugRewardedAdModal && (
+            <Suspense fallback={null}>
+              <DebugRewardedAdModal
+                isOpen={activeAdReward !== null}
+                rewardType={activeAdReward || 'life'}
+                onClose={() => setActiveAdReward(null)}
+                onRewardGranted={handleRewardGranted}
+              />
+            </Suspense>
+          )}
 
-          {/* Interstitial Ad Modal for Level 15, 20, 25, 30... */}
-          <InterstitialAdModal
-            isOpen={activeInterstitialLevel !== null}
-            levelNumber={activeInterstitialLevel || 15}
-            onClose={() => {
-              setActiveInterstitialLevel(null);
-              setCurrentScreen('tabs');
-              setActiveTab('home');
-            }}
-          />
+          {DebugInterstitialAdModal && (
+            <Suspense fallback={null}>
+              <DebugInterstitialAdModal
+                isOpen={activeInterstitialLevel !== null}
+                levelNumber={activeInterstitialLevel || 15}
+                lang={currentLanguage}
+                onClose={() => {
+                  setActiveInterstitialLevel(null);
+                  setCurrentScreen('tabs');
+                  setActiveTab('home');
+                }}
+              />
+            </Suspense>
+          )}
         </main>
       )}
 
@@ -1334,6 +1359,7 @@ export default function App() {
         isOpen={isLevelSelectOpen}
         currentLevelId={currentLevel.id}
         completedLevels={completedLevels}
+        lang={currentLanguage}
         onSelectLevel={(lvl) => {
           handlePlayLevel(lvl.id);
           setIsLevelSelectOpen(false);
@@ -1366,11 +1392,11 @@ export default function App() {
       <RateUsModal
         isOpen={isRateUsOpen}
         isDarkMode={settings.darkMode}
+        lang={currentLanguage}
         onClose={() => setIsRateUsOpen(false)}
         onSubmitted={(rating) => {
           setUserRating(rating);
-          setRewardToast(rating >= 4 ? '🤩 Thank you for rating Arrow Go!' : '💙 Thank you for your feedback!');
-          setTimeout(() => setRewardToast(null), 2800);
+          showTimedToast(t(currentLanguage, 'ratingThanks'), 2800);
         }}
         onOpenWriteUs={(rating) => {
           setWriteUsMoodRating(rating);
@@ -1384,8 +1410,7 @@ export default function App() {
         initialMoodRating={writeUsMoodRating}
         onClose={() => setIsWriteUsOpen(false)}
         onSent={() => {
-          setRewardToast('✉️ Feedback ready to send!');
-          setTimeout(() => setRewardToast(null), 2800);
+          showTimedToast('✉️ Feedback ready to send!', 2800);
         }}
       />
 

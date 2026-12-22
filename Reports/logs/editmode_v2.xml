@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.2915555">
+  <test-suite type="TestSuite" id="1000" name="Arrow Go" fullname="Arrow Go" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.291556" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1010" name="ArrowGo.EditModeTests.dll" fullname="C:/Users/skirf/Downloads/arrow-path/UnityArrowGo/Library/ScriptAssemblies/ArrowGo.EditModeTests.dll" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.282737" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15648" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1011" name="ArrowGo" fullname="ArrowGo" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.282362" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1012" name="Tests" fullname="ArrowGo.Tests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.281956" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1013" name="EditMode" fullname="ArrowGo.Tests.EditMode" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.281791" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="ArrowGoEditModeTests" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:29:53Z" duration="113.280710" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="AdPlacementAndConfig_EnforceTestIds_NoBanners_And_InterstitialCadence" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.AdPlacementAndConfig_EnforceTestIds_NoBanners_And_InterstitialCadence" methodname="AdPlacementAndConfig_EnforceTestIds_NoBanners_And_InterstitialCadence" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="63660022" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:28:00Z" duration="0.014398" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="All150CuratedLevels_PassGeometryAndSolver" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.All150CuratedLevels_PassGeometryAndSolver" methodname="All150CuratedLevels_PassGeometryAndSolver" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="1930293089" result="Passed" start-time="2026-12-20 15:28:00Z" end-time="2026-12-20 15:28:01Z" duration="0.928118" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[TEST_METRIC] CuratedLevelsValidated=150/150
+]]></output>
+              </test-case>
+              <test-case id="1004" name="AllBundledIconsEmojis3DAndFonts_LoadNonNull" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.AllBundledIconsEmojis3DAndFonts_LoadNonNull" methodname="AllBundledIconsEmojis3DAndFonts_LoadNonNull" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="221857468" result="Passed" start-time="2026-12-20 15:28:01Z" end-time="2026-12-20 15:28:02Z" duration="1.660072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Unable to load font face for [Noto Sans CJK JP]. Make sure "Include Font Data" is enabled in the Font Import Settings.
+[TEST_METRIC] BundledVisualAssetsVerified=UI:31,3D:12,Emoji:26,Sprites:16,Fonts:7
+]]></output>
+              </test-case>
+              <test-case id="1005" name="AsyncSaveQueue_PreservesLatestOrderedState_AndRecoversBackup" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.AsyncSaveQueue_PreservesLatestOrderedState_AndRecoversBackup" methodname="AsyncSaveQueue_PreservesLatestOrderedState_AndRecoversBackup" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="1816725437" result="Passed" start-time="2026-12-20 15:28:02Z" end-time="2026-12-20 15:28:02Z" duration="0.080585" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="BoardFit_ZeroClippingAcrossAll150LevelsAndTallPhoneRatios" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.BoardFit_ZeroClippingAcrossAll150LevelsAndTallPhoneRatios" methodname="BoardFit_ZeroClippingAcrossAll150LevelsAndTallPhoneRatios" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="776842498" result="Passed" start-time="2026-12-20 15:28:02Z" end-time="2026-12-20 15:28:02Z" duration="0.066976" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[TEST_METRIC] BoardClipChecksPassed=750/750 (150 levels x 5 phone ratios incl. 720x1594 w/ cutouts)
+]]></output>
+              </test-case>
+              <test-case id="1007" name="CanonicalSignature_IsInvariantUnderRotationsAndReflections" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.CanonicalSignature_IsInvariantUnderRotationsAndReflections" methodname="CanonicalSignature_IsInvariantUnderRotationsAndReflections" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="1953121145" result="Passed" start-time="2026-12-20 15:28:02Z" end-time="2026-12-20 15:28:02Z" duration="0.001060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="ProceduralGenerator_StressTest_10000Puzzles" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.ProceduralGenerator_StressTest_10000Puzzles" methodname="ProceduralGenerator_StressTest_10000Puzzles" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="982634750" result="Passed" start-time="2026-12-20 15:28:02Z" end-time="2026-12-20 15:29:53Z" duration="110.496821" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[TEST_METRIC] Procedural10k Tested=10000, Solvable=10000, UnsolvableFinal=0, UniqueSignatures=10000, Attempts=10000, RejectedUnsolvable=0, RejectedDuplicate=0, FallbackUsed=0, TotalTimeMs=110492.9
+]]></output>
+              </test-case>
+              <test-case id="1009" name="Translations_AllLanguagesLoadCleanly" fullname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests.Translations_AllLanguagesLoadCleanly" methodname="Translations_AllLanguagesLoadCleanly" classname="ArrowGo.Tests.EditMode.ArrowGoEditModeTests" runstate="Runnable" seed="121036687" result="Passed" start-time="2026-12-20 15:29:53Z" end-time="2026-12-20 15:29:53Z" duration="0.018259" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: c:\Users\skirf\Downloads\arrow-path\Reports\logs\editmode_v2.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

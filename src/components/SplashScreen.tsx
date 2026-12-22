@@ -285,7 +285,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, isDarkMo
               transition={{ duration: 0.3 }}
               className="text-[10px] font-semibold tracking-wider text-[#818ea8] mt-3 uppercase"
             >
-              3,000 Levels • Pure Puzzle
+              150 Puzzles Across 3,000 Levels
             </motion.p>
 
             {/* Modern Minimalist Laser Capsule Loading Bar */}
