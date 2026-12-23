@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Publish Android APK & AAB (Unity V4)
 
 on:
   push:
@@ -9,96 +9,60 @@ permissions:
   contents: write
 
 jobs:
-  build-apk:
-    name: Build Android APK
+  publish-unity-v4:
+    name: Publish Unity 6.3 LTS V4 APK & AAB
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Setup Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
-
-      - name: Build Web Assets
-        run: pnpm run build
-
-      - name: Copy Assets to Android
+      - name: Verify committed Unity V4 binaries exist
         run: |
-          mkdir -p android/app/src/main/assets/public
-          cp -r dist/* android/app/src/main/assets/public/
-          cp capacitor.config.json android/app/src/main/assets/capacitor.config.json
-          echo "[]" > android/app/src/main/assets/capacitor.plugins.json
+          ls -lh ./ArrowGo.apk ./arrow-go.apk ./arrow-go.aab
 
-      - name: Build Android Debug APK
-        run: |
-          cd android
-          ./gradlew assembleDebug
-
-      - name: Prepare APK File
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk ./ArrowGo.apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk ./arrow-go.apk
-
-      - name: Upload APK to Artifacts
+      - name: Upload Unity V4 APK & AAB to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ArrowGo-APK
-          path: ./ArrowGo.apk
+          name: ArrowGo-Unity-V4-Android
+          path: |
+            ./ArrowGo.apk
+            ./arrow-go.aab
           retention-days: 30
 
-      - name: Create or Update GitHub Release
+      - name: Create or Update GitHub Release (latest-apk)
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
         with:
           tag_name: latest-apk
-          name: "Arrow Go - Android APK (Latest)"
+          target_commitish: ${{ github.sha }}
+          name: "Arrow Go - Unity 6.3 LTS V4 (Latest Android Build)"
           make_latest: true
           overwrite: true
           body: |
-            ### 🎮 Arrow Go - Latest Android Build
-            
-            Click below to download `ArrowGo.apk` directly to your phone:
-            - **Download**: [ArrowGo.apk](https://github.com/${{ github.repository }}/releases/download/latest-apk/ArrowGo.apk)
-            - **Direct CDN Link**: [ArrowGo.apk (Fast CDN)](https://raw.githubusercontent.com/${{ github.repository }}/main/ArrowGo.apk)
-            
-            **What's New in this Build:**
-            - Fixed hint system: Exactly 1 hint granted per rewarded video ad.
-            - Full official Google AdMob test ad integration (native Android + web simulation).
-            - Settings menu includes AdMob test buttons for quick verification.
-            - Fixed light/normal mode colors and dark mode theme isolation.
-            - Smoother arrow exit animations, bounce back feedback, and victory celebration transitions.
-            
+            ### Arrow Go - Unity 6.3 LTS V4 (Native Android ARM64 IL2CPP)
+
+            Direct download links (updated to Unity 6.3 LTS V4):
+            - **Download APK (Release):** [ArrowGo.apk](https://github.com/${{ github.repository }}/releases/download/latest-apk/ArrowGo.apk)
+            - **Download APK (Direct CDN):** [ArrowGo.apk (Fast CDN)](https://raw.githubusercontent.com/${{ github.repository }}/main/ArrowGo.apk)
+            - **Download APK Mirror:** [arrow-go.apk](https://github.com/${{ github.repository }}/releases/download/latest-apk/arrow-go.apk)
+            - **Download Unsigned AAB:** [arrow-go.aab](https://github.com/${{ github.repository }}/releases/download/latest-apk/arrow-go.aab) *(requires your Google Play upload keystore before Play Store upload)*
+
+            **What's New in Unity V4:**
+            - Native Unity 6.3 LTS (`6000.3.19f1`) C# ARM64 IL2CPP build (no WebView runtime).
+            - Restored original arrow proportions, curved aerodynamic arrowheads, and razor-sharp dense `24x24` / `26x26` shafts.
+            - 5-state DPI-aware gesture controller (`Idle`, `PossibleTap`, `Dragging`, `Pinching`, `Settling`) with smooth 1-finger pan, 2-finger pinch zoom (`0.9-1.5`), zero-jump `2->1` finger handoff, overscroll spring-back, and camera recovery.
+            - Exact thin `30x30dp` tap ripple, crisp stadium-pill borders, restored Settings `Terms of Service` + inline `Clear Data`, 2-column Language & Board Theme pickers, and fixed Collection scrolling.
+            - 150 curated puzzles + deterministic procedural levels from 151+, offline-first save with backup recovery, zero banner ads, Google **test** AdMob IDs only, and Google Play Billing `remove_ads` integration.
+            - Package `com.arrowgo.puzzle` (`v1.0.1`, code `2`, `minSdk 25`, `targetSdk 35`, 16 KB page aligned).
+
             **Installation instructions:**
-            1. Tap on `ArrowGo.apk` to download.
-            2. Open the downloaded file on your phone.
-            3. If prompted with "Install unknown apps", tap **Settings** and turn on **Allow from this source**.
-            4. Tap **Install** and enjoy playing!
+            1. Tap `ArrowGo.apk` to download on your Android phone.
+            2. Open the downloaded APK and allow **Install unknown apps** if prompted.
+            3. Tap **Install** and launch **Arrow Go**.
           files: |
             ./ArrowGo.apk
             ./arrow-go.apk
+            ./arrow-go.aab
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
